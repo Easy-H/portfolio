@@ -1,68 +1,32 @@
-Underpromotion Theme
-=========================
+# EasyH 포트폴리오
 
-개발자를 위한 Jekyll 기반의 포트폴리오 블로그 테마입니다.
-**Soft UI / Glassmorphism** 스타일의 현대적인 디자인과 프로젝트 전시에 최적화된 기능을 제공합니다.
+게임 프로그래머 이지헌의 포트폴리오입니다. → <https://easy-h.github.io/portfolio/>
 
-## ✨ 주요 특징
-- **Modern UI**: 유리 질감(Glassmorphism)과 부드러운 애니메이션이 적용된 세련된 디자인.
-- **데이터 기반 그리드**: `_posts`에 작성된 프로젝트를 태그별로 자동 분류하여 메인 화면에 표시.
-- **다양한 프리뷰 지원**: 이미지 썸네일뿐만 아니라 iframe(itch.io, 동영상 등)을 통한 프로젝트 미리보기 지원.
-- **반응형 디자인**: 모바일과 데스크탑 환경 모두에 최적화된 레이아웃.
+이 저장소에는 문서만 있습니다. `main`에 push하면 GitHub Actions가 [Underpromotion](https://github.com/chess-freak/underpromotion) 빌더로 사이트를 만들어 배포합니다.
 
-## 🚀 시작하기
-### 필수 요구 사항
-- Ruby 3.2.2 이상
-- Bundler & Jekyll
+## 구조
 
-### Bundler 오류가 날 때
-`bundler ~> 2.0` 제약 때문에 최신 Bundler(예: 4.x)에서 설치가 막히면, 이 저장소는 Bundler 2.x 이상에서 동작하도록 설정되어 있습니다. 그래도 로컬 환경이 꼬여 있다면 아래처럼 실행하면 됩니다.
+```
+configure.yaml        사이트 이름, 이메일, 색
+page.yaml             첫 화면의 구역과 활동 목록
+docs/
+├ 소개.md
+└ projects/
+  ├ Cross-Number.md   글. 파일 이름이 주소가 된다
+  └ Cross-Number.yaml 미리보기, 썸네일, 카드 문구, 버튼
+img/, video/          글에서 쓰는 그림과 영상
+```
+
+## 프로젝트 추가하기
+
+`docs/projects/`에 이름이 같은 `.md`와 `.yaml`을 만듭니다. 글에서 `---`는 카드를 나누고(위에 빈 줄 필요), 각 카드의 첫 제목이 카드 제목이 됩니다.
+
+`tags`에 `게임`이 있으면 「게임 작업물」, 없으면 「기타 작업물」에 나옵니다. 자세한 설정은 빌더의 [글 쓰기](https://github.com/chess-freak/underpromotion/blob/main/docs/writing.md) 문서에 있습니다.
+
+## 내 컴퓨터에서 보기
+
+Node.js 22 이상이 필요합니다.
 
 ```bash
-gem install bundler -v 2.7.2
-bundle _2.7.2_ install
+npx github:chess-freak/underpromotion preview
 ```
-
-### 설치 및 실행
-1. 저장소를 클론합니다.
-2. 의존성 라이브러리를 설치합니다:
-   ```bash
-   bundle install
-   ```
-3. 로컬 서버를 실행합니다:
-   ```bash
-   bundle exec jekyll serve
-   ```
-4. 브라우저에서 `http://localhost:4000`에 접속합니다.
-
-## 📝 콘텐츠 관리
-### 프로젝트 추가하기
-`_posts` 디렉토리에 새로운 마크다운(`.md`) 파일을 생성합니다. 파일 이름은 `YYYY-MM-DD-title.md` 형식을 권장합니다.
-
-**작성 예시 (Front-matter):**
-```yaml
----
-layout: portfolio_with_preview   # 프리뷰 기능을 사용하려면 이 레이아웃 선택
-tags: [개인 프로젝트, 게임]       # 메인 화면의 카테고리 분류에 사용
-thumbnail: project-thumb.png     # /img/portfolio/ 경로 내의 이미지 파일명
-summary: "🔧 Unity&#10;🌟 장르 정보&#10;🎮 상태: 완료" # 카드에 표시될 요약 문구
-preview: <iframe ...></iframe>   # 상세 페이지 상단에 노출될 미리보기 요소
-social:                          # 프로젝트 관련 링크들
-  - title: github
-    info: Code
-    url: https://github.com/...
-  - title: itch-io
-    info: Play
-    url: https://...
----
-```
-
-## Demo
-View this jekyll theme in action [here](https://chess-freak.github.io/underpromotion/)
-
-<!--
-## Screenshot
-![screenshot](https://raw.githubusercontent.com/jeromelachaud/freelancer-theme/master/screenshot.png)-->
-
----------
-For more details, read the [documentation](http://jekyllrb.com/)

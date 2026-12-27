@@ -1,0 +1,13 @@
+view: split
+source:
+  - '<iframe frameborder="0" src="https://itch.io/embed-upload/15313913?color=333333" allowfullscreen="" style="aspect-ratio: 0.45"><a href="https://easy-h.itch.io/superpongbros">Play Super Pong Brosthers on itch.io</a></iframe>'
+  - Super-Pong-Brothers.md
+thumbnail: /img/portfolio/SuperPongBros.png
+summary: "🔧 Unity | Firebase&#10;🌟 벽돌깨기, 슈팅&#10;🎮 상태: 완료"
+social:
+  - title: github
+    info: Code
+    url: https://github.com/Easy-H/Break-Out
+  - title: itch-io
+    info: Play
+    url: https://easy-h.itch.io/superpongbros

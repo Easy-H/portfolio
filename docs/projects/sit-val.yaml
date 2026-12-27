@@ -1,0 +1,13 @@
+view: split
+source:
+  - '<iframe frameborder="0" src="https://underhand-lab.github.io/sit-val/" allowfullscreen="" style="aspect-ratio: 0.6"></iframe>'
+  - sit-val.md
+thumbnail: /img/portfolio/sit-val.png
+summary: "🔧 &#10;🌟 야구 기대득점 시뮬레이션&#10;🎮 상태: 진행중"
+social:
+  - title: github
+    info: Code
+    url: https://github.com/underhand-lab/sit-val
+  - title: edge
+    info: App
+    url: https://underhand-lab.github.io/sit-val/

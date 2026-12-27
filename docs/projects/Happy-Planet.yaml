@@ -1,0 +1,13 @@
+view: split
+source:
+  - '<iframe frameborder="0" src="https://itch.io/embed-upload/18423370?color=333333" allowfullscreen="" style="aspect-ratio: 0.6"><a href="https://easy-h.itch.io/happy-planet">Play Happy Planet on itch.io</a></iframe>'
+  - Happy-Planet.md
+thumbnail: /img/portfolio/HappyPlanet.png
+summary: "🔧 Unity | Firebase&#10;🌟 시뮬레이션 게임&#10;🎮 상태: 완료"
+social:
+  - title: github
+    info: Code
+    url: https://github.com/team-prepper/happy-planet
+  - title: itch-io
+    info: Play
+    url: https://easy-h.itch.io/happy-planet
