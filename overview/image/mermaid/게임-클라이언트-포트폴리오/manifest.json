@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "source": "게임-클라이언트-포트폴리오.md",
+  "settings": {
+    "renderer": "VS Code built-in mermaid-markdown-features",
+    "renderer_sha256": "d811ea3f170598627f36bca36cf9166b95f969a53d0eea3c814946e83cc73fc1",
+    "theme": "neutral",
+    "edge_label_background": "opaque-white-padding-4-v1",
+    "html_labels": false,
+    "font_family": "Paperlogy",
+    "font_sha256": {
+      "400": "05e1021e3de620dddc97875342e2be1a94c5f8e9b9f792bd16c4c1d0085343b3",
+      "700": "7effb892621474e9c2a9112f482eb87dd25b65a470e5ae5971be5a68d89ad89b"
+    }
+  },
+  "diagrams": [
+    {
+      "index": 1,
+      "source_sha256": "14d15168f106522f45b602f09e8946918eda4bfb1e0c05f0b6873658cc3b89d2",
+      "svg": "3b0172ba88925e6c3d2c8ecb78052880ae59cd0c11b4bda52fe3bcf717315fa9.svg",
+      "svg_sha256": "f30288f567f48adeaf5ade6ada9966cf5b0874167470dd43baefbf682a616862"
+    },
+    {
+      "index": 2,
+      "source_sha256": "8cab93102103614b97b7c9f9d41e7c0a64267cda2d61e7727be2787df2d903df",
+      "svg": "0f78100062201abc19f0d0e5832ace5ab9ede1ad7d47ec076fbf3e68d591d06d.svg",
+      "svg_sha256": "db6e30af13df717fa5d57265e2cf0beb8da3978048b6bfc77130acc87647028a"
+    },
+    {
+      "index": 3,
+      "source_sha256": "8bc9f7f0b42902e02949f4eae35a494e0c23af98e53bfd004924bcfa3b62afcc",
+      "svg": "b1e56b80b93dc55cf6707ec20a40cce75fde36d43ad96f111747fb3a0aa8ddd9.svg",
+      "svg_sha256": "3d42c3232263de34b82e163da2f72ed9f74a1b82ddf86d0bf9bda4a9837b4813"
+    },
+    {
+      "index": 4,
+      "source_sha256": "020c442b34a6973f58ee1e4059bf55618d51288f8c3299e01ce91e25831584ed",
+      "svg": "9c27d322a1b3b65ad6f625c04684a6aa9012d8846b773745a23d854f9a35e50e.svg",
+      "svg_sha256": "4b8fb7b69abf2116e8c85936b6e7b439b3566f7247ab7177a4d3c136e505423c"
+    },
+    {
+      "index": 5,
+      "source_sha256": "ed58e3e2014dc7307d91fc5dc97e45b85038e830da3ebe3e5db8cccc7f20e6bb",
+      "svg": "0cc53611014c876e45f65143ba81cefec76b905e5575885a6a2e63d192691b4b.svg",
+      "svg_sha256": "944db1568cc3a9b5f5118e245096f06c345bd986bcafacdc3ca6693da23c1257"
+    },
+    {
+      "index": 6,
+      "source_sha256": "ed32ff354f2426c9a56b2d158f01a0c9de2a5485acf473a4ccbdcff803a9c4fa",
+      "svg": "e54ad0be4b47842dbcff55e894aacabd92f9988785e86c88105bd17d27edc07c.svg",
+      "svg_sha256": "5cf6ee4b35172aff50326ea706cf5de2dfed11cbc51453b6697b05ca39adb835"
+    },
+    {
+      "index": 7,
+      "source_sha256": "71bf1824a54b71b36832fbcc7c11e85cdb03cae8b8454f31da517efeaccd33da",
+      "svg": "fa52ba0dda714a4857a44e790d855576357e889633c509dfa37ba94808c80856.svg",
+      "svg_sha256": "cb8d98393dcbcca0fd747a0a0bf290f59ae65af9b35d3a2ac63b8b7b3ceb2ad9"
+    },
+    {
+      "index": 8,
+      "source_sha256": "02b17a8a5f03062b105e6690e9988d988916956c4b211c021ffcca65e48f81cc",
+      "svg": "5c25e20473ee5bdfb198b4bf3fab04585b72003f65f70e9774beaeb94188c094.svg",
+      "svg_sha256": "023312201ddf2c5084c3beded344b0c0e1d650b44acb74224c1540cd883445f2"
+    },
+    {
+      "index": 9,
+      "source_sha256": "a61d152e95660d902b8a34812b75e63242363befa95b2d5881c4e378d839b281",
+      "svg": "e61eff2ae32005c649bea4e5ab3196de0dfd8cf63da2a6fa2a548f8225d96b82.svg",
+      "svg_sha256": "af37f3739e20ed3840bd642a57b5b7f19978b6e2ff4bd24d14486be4607a9659"
+    },
+    {
+      "index": 10,
+      "source_sha256": "d96ab24bc25d3f3ed1807831d1cf613c60ac6e7ed6d13d08b3a96ecf4caad730",
+      "svg": "0662f983c967e1f98c7eaf39e88185625ea394556d4e8a83d263e3a71ea8e1a7.svg",
+      "svg_sha256": "789713a8aa37d0599b79c58ae5e5399cd5744062eec702ae9d7aaba17a6732af"
+    },
+    {
+      "index": 11,
+      "source_sha256": "929987748e2eba9a6cd149a94ed762d7276fbcb1027f2e39b16a3196eff205d7",
+      "svg": "7697bf8a902c1a1f33428545cba40d5fa478cc116db35c22dbae746a28879e2d.svg",
+      "svg_sha256": "d8b1e8ee4dd616013c7712272b403802fdc91dc3db99a5ab66082b9eb76abb47"
+    },
+    {
+      "index": 12,
+      "source_sha256": "e34a0a0e7e143ea4abc6b1d4134d357429c1c213bf195a04620be42d8e08d3c9",
+      "svg": "93da5b71385c4fa31c55a389bc3e7f6757aa6b27abf2bd8efaa0979f335c585a.svg",
+      "svg_sha256": "f3dbb683aeccfe56c6e2e49f7e940b7a02d293a58bad5153c1ed1fd1ae05020e"
+    }
+  ]
+}

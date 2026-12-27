@@ -15,6 +15,7 @@ docs/
   ├ Cross-Number.md   글. 파일 이름이 주소가 된다
   └ Cross-Number.yaml 미리보기, 썸네일, 카드 문구, 버튼
 img/, video/          글에서 쓰는 그림과 영상
+overview/             전체 요약 포트폴리오와 설계 문서. 사이트에는 나오지 않는다
 ```
 
 ## 프로젝트 추가하기

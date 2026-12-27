@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="수명이 만료되어 폭발하는 구 아이콘">
+  <path d="M90 37 L101 61 L125 48 L121 76 L151 79 L129 96 L146 119 L116 115 L110 145 L91 123 L70 146 L66 117 L36 123 L50 98 L28 81 L57 74 L51 46 L77 60 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M75 75 L91 64 L108 77 L113 95 L98 111 L78 105 L67 89 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M89 65 L85 86 L100 91 L98 110 M68 88 L85 86" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M38 41 L28 30 M139 39 L151 27 M151 143 L161 153 M31 143 L21 153 M89 19 L89 10 M163 83 L173 82" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>
