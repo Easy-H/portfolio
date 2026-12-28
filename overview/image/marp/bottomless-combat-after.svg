@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 145" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#9a5028"/>
+    </marker>
+  </defs>
+  <g font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif" text-anchor="middle" fill="#17243a">
+    <rect x="6" y="30" width="218" height="86" rx="6" stroke="#c89577" fill="#f8ede6" stroke-width="1.25"/>
+    <rect x="284" y="30" width="250" height="86" rx="6" stroke="#c89577" fill="#f8ede6" stroke-width="1.25"/>
+    <path d="M283 75H226" stroke="#9a5028" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="254" y="65" font-size="15" fill="#71361b">상속</text>
+    <text x="115" y="64" font-size="16" font-weight="700">UBCombatComponent</text>
+    <text x="115" y="92" font-size="18">기본 전투</text>
+    <text x="409" y="64" font-size="16" font-weight="700">UUnrealCombatComponent</text>
+    <text x="409" y="92" font-size="17">RPC / 멀티캐스트 / 복제</text>
+  </g>
+</svg>

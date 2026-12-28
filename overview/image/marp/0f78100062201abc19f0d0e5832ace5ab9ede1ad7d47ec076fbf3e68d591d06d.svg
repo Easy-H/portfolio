@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 246" role="img" aria-labelledby="title">
+  <title id="title">게임 로직에서 공통 접근점을 거쳐 플랫폼별 접근 방식으로 분기</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#176b59"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#176b59" stroke-width="1.75">
+    <path d="M225 44v22" marker-end="url(#arrow)"/>
+    <path d="M225 142v22H74m151 0h151"/>
+    <path d="M74 164v23" marker-end="url(#arrow)"/>
+    <path d="M225 164v23" marker-end="url(#arrow)"/>
+    <path d="M376 164v23" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#e6f3ec" stroke="#83aea3">
+    <rect x="153" y="5" width="144" height="39" rx="6" fill="#e6f3ec" stroke="#83aea3" stroke-width="1.25"/>
+    <rect x="120" y="67" width="210" height="75" rx="6" fill="#e6f3ec" stroke="#83aea3" stroke-width="1.25"/>
+    <rect x="4" y="188" width="140" height="53" rx="6" fill="#e6f3ec" stroke="#83aea3" stroke-width="1.25"/>
+    <rect x="155" y="188" width="140" height="53" rx="6" fill="#e6f3ec" stroke="#83aea3" stroke-width="1.25"/>
+    <rect x="306" y="188" width="140" height="53" rx="6" fill="#e6f3ec" stroke="#83aea3" stroke-width="1.25"/>
+  </g>
+  <g fill="#17243a" font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif" text-anchor="middle">
+    <text x="225" y="30" font-size="17" font-weight="700">게임 로직</text>
+    <text x="225" y="89" font-size="17" font-weight="700">공통 접근점</text>
+    <text x="225" y="111" font-size="15">IAuth</text>
+    <text x="225" y="130" font-size="15">IDatabaseConnector</text>
+    <text x="74" y="210" font-size="16" font-weight="700">WebGL 연동</text>
+    <text x="74" y="230" font-size="14">jslib → Firebase</text>
+    <text x="225" y="220" font-size="16" font-weight="700">Firebase SDK</text>
+    <text x="376" y="210" font-size="16" font-weight="700">비로그인 저장</text>
+    <text x="376" y="230" font-size="14">로컬 JSON</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 145" role="img" aria-labelledby="title">
+  <title id="title">아이템 데이터 정의와 효과 실행</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#9a5028"/>
+    </marker>
+  </defs>
+  <g fill="#f8ede6" stroke="#c89577" stroke-width="1.25">
+    <rect x="87" y="10" width="170" height="49" rx="6"/>
+    <rect x="309" y="10" width="221" height="49" rx="6"/>
+    <rect x="87" y="86" width="170" height="49" rx="6"/>
+    <rect x="309" y="86" width="221" height="49" rx="6"/>
+  </g>
+  <g fill="none" stroke="#9a5028" stroke-width="1.75">
+    <path d="M264 34.5h38" marker-end="url(#arrow)"/>
+    <path d="M264 110.5h38" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif" dominant-baseline="middle" text-anchor="middle" fill="#17243a">
+    <g fill="#9a5028" font-size="16" font-weight="700">
+      <text x="42" y="35">데이터</text>
+      <text x="42" y="111">실행</text>
+    </g>
+    <g font-size="19" font-weight="600">
+      <text x="172" y="35">FItemData</text>
+      <text x="419" y="35">FItemMeta / 효과 정보</text>
+      <text x="172" y="111">효과 문자열</text>
+      <text x="419" y="111">효과 객체 생성 → Use()</text>
+    </g>
+  </g>
+</svg>

@@ -3,7 +3,7 @@ source:
   - '<iframe frameborder="0" src="https://itch.io/embed-upload/16444340?color=333333" allowfullscreen="" style="aspect-ratio: 0.66"><a href="https://easy-h.itch.io/crossnumber">Play Cross Number on itch.io</a></iframe>'
   - Cross-Number.md
 thumbnail: /img/portfolio/CrossNumber.png
-summary: "🔧 Unity | Firebase&#10;🌟 퍼즐&#10;🎮 상태: 완료"
+summary: "Unity | Firebase&#10;퍼즐&#10;상태: 완료"
 social:
   - title: github
     info: Code

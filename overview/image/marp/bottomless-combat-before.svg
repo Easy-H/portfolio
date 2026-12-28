@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 145" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#9a5028"/>
+    </marker>
+  </defs>
+  <g font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif" text-anchor="middle" fill="#17243a">
+    <rect x="67" y="15" width="406" height="115" rx="6" stroke="#c89577" fill="#f8ede6" stroke-width="1.25"/>
+    <text x="270" y="51" font-size="22" font-weight="700">UBaseCombatComponent</text>
+    <text x="270" y="80" font-size="19">적과 플레이어의 공통 전투</text>
+    <text x="270" y="106" font-size="19">RPC / 복제 포함</text>
+  </g>
+</svg>

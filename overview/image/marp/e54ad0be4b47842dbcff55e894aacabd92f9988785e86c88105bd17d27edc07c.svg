@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 198" role="img" aria-labelledby="title">
+  <title id="title">AWeapon은 Targeting에서 목표 좌표 배열을 받아 Attacking에 전달합니다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#9a5028"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#9a5028" stroke-width="1.75">
+    <path d="M270 51v21H101v39" marker-end="url(#arrow)"/>
+    <path d="M270 72h169v39" marker-end="url(#arrow)"/>
+    <path d="M196 159h148" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#f8ede6" stroke="#c89577">
+    <rect x="183" y="4" width="174" height="47" rx="6" fill="#f8ede6" stroke="#c89577" stroke-width="1.25"/>
+    <rect x="7" y="112" width="189" height="79" rx="6" fill="#f8ede6" stroke="#c89577" stroke-width="1.25"/>
+    <rect x="344" y="112" width="189" height="79" rx="6" fill="#f8ede6" stroke="#c89577" stroke-width="1.25"/>
+  </g>
+  <g text-anchor="middle" fill="#17243a" font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <text x="270" y="34" font-weight="700" font-size="23">AWeapon</text>
+    <text x="101" y="140" font-weight="700" font-size="21">Targeting</text>
+    <text x="101" y="167" font-size="17">산포 / 근접 좌표 계산</text>
+    <text x="270" y="148" font-size="16">목표 좌표 배열</text>
+    <text x="439" y="140" font-weight="700" font-size="21">Attacking</text>
+    <text x="439" y="167" font-size="17">히트스캔 / 투사체 / 근접</text>
+  </g>
+</svg>
