@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 156" role="img" aria-labelledby="title">
+  <title id="title">FItemData의 표시·생성 정보와 사용 효과 분리</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#9a5028"/>
+    </marker>
+  </defs>
+  <g fill="#f8ede6" stroke="#c89577" stroke-width="1.25">
+    <rect x="8" y="51" width="134" height="54" rx="6"/>
+    <rect x="204" y="8" width="178" height="54" rx="6"/>
+    <rect x="204" y="94" width="178" height="54" rx="6"/>
+    <rect x="438" y="94" width="154" height="54" rx="6"/>
+  </g>
+  <g fill="none" stroke="#9a5028" stroke-width="1.75">
+    <path d="M142 78h28V35h33" marker-end="url(#arrow)"/>
+    <path d="M170 78v43h33" marker-end="url(#arrow)"/>
+    <path d="M382 121h55" marker-end="url(#arrow)"/>
+  </g>
+  <g text-anchor="middle" fill="#17243a" font-family="Paperlogy, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <g font-size="18" font-weight="700">
+      <text x="75" y="75">FItemData</text>
+      <text x="293" y="31">FItemMeta</text>
+      <text x="293" y="117">효과 문자열</text>
+      <text x="515" y="117">효과 객체 실행</text>
+    </g>
+    <g font-size="15">
+      <text x="75" y="94">아이템 코드</text>
+      <text x="293" y="51">이름 / 아이콘 / 생성 클래스</text>
+      <text x="293" y="137">Heal / Eat / Drink</text>
+      <text x="515" y="137">Use() → Action()</text>
+    </g>
+  </g>
+</svg>
