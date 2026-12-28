@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="72" viewBox="0 0 480 72" font-family="Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="17" fill="#111">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#51419a"/></marker></defs>
+<rect x="1" y="2" width="188" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="95.0" y="42.0" text-anchor="middle">일반 속성 버퍼 생략</text>
+<rect x="269" y="2" width="210" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="374.0" y="31.0" text-anchor="middle">Render에서 ResetSlot</text>
+<text x="374.0" y="53.0" text-anchor="middle">0으로 초기화</text>
+<path d="M189 36H267" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

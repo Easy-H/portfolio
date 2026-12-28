@@ -201,6 +201,15 @@ style: |
     font-size: 28px;
     margin: 12px 0 0;
   }
+  section.cover p:has(> a) {
+    grid-area: 5 / 1;
+    align-self: start;
+    color: #bed5fa;
+    font-size: 19px;
+    line-height: 1.6;
+    margin: 30px 0 0;
+  }
+  section.cover a { color: #9cc2ff; }
   section.cover p:has(> img) {
     grid-area: 1 / 2 / 6 / 3;
     display: grid;
@@ -330,6 +339,7 @@ style: |
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 8px;
   }
+  section.archive a { font-size: 16px; }
   section.archive > h2 { grid-row: 1; margin-bottom: 16px; }
   section.archive > h3 { grid-row: 2; }
   section.archive > h3:nth-of-type(n+4) { grid-row: 4; }
@@ -337,12 +347,21 @@ style: |
     grid-row: 3;
     margin: 0 0 14px;
     padding-left: 22px;
-    font-size: 20px;
+    font-size: 18px;
   }
   section.archive > ul:nth-of-type(n+4) { grid-row: 5; }
   section.archive > :is(h3, ul):nth-of-type(3n+1) { grid-column: 1; }
   section.archive > :is(h3, ul):nth-of-type(3n+2) { grid-column: 2; }
   section.archive > :is(h3, ul):nth-of-type(3n) { grid-column: 3; }
+
+  /* 본문 슬라이드는 제목 시작 높이를 같게 둔다. */
+  section.diagram, section.split:not(.archive) {
+    padding-top: 56px;
+    justify-content: flex-start;
+    align-content: start;
+  }
+  section.mobile-test { grid-template-rows: auto auto 1fr; }
+  section.mobile-test > blockquote { align-self: start; margin-top: 18px; }
 ---
 
 <!-- _class: cover -->
@@ -354,6 +373,10 @@ style: |
 
 이지헌
 
+GitHub <https://github.com/easy-h>  
+포트폴리오 <https://easy-h.github.io/portfolio>  
+이메일 <skysea001010@gmail.com>
+
 ![Happy Planet 플레이 화면](./image/happy-planet/play.png) ![Bottomless 이동 화면](./image/bottomless/move.png) ![EHRenderer 라이트맵 렌더링](./image/ehrenderer/lightmap.png)
 
 ---
@@ -362,14 +385,13 @@ style: |
 
 ## 자기소개
 
-제약 안에서 사용자가 원하는 게임 경험을 구현하는
+제약 안에서 방법을 찾아 게임 기능을 동작하게 만드는
 게임 클라이언트 개발자 이지헌입니다.
 
 Unity / Unreal Engine으로 시간 역행 시스템, 플랫폼별 데이터 연동, 게임 기능의 컴포넌트화를 구현해 왔습니다.
 C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학습하기 위한 렌더링 엔진을 개발했습니다.
 
-어려운 요구에도 실현 가능한 방법을 찾고, 필요한 기능을 동작하게 만들어 전달하는 일을 우선합니다.
-구현 과정에서 코드를 읽고 수정하며 발견한 불편함은 책임 분리와 재사용 구조 개선으로 해결해 왔습니다.
+Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경을 마련했고, Unity Firebase SDK가 동작하지 않자 jslib로 직접 연결해 우선 돌아가게 만들었습니다. 이후 불편한 부분은 자연스럽게 다듬어 갑니다.
 
 ### 주요 기술
 
@@ -411,6 +433,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 - **개발 형태:** 개인 프로젝트
 - **역할:** 전체 시스템 설계 / 개발, UI 설계, Firebase 연동 담당
+- **개발 기간:** 2023.08–2024.12 (해커톤 초기 버전 개편)
 - **기술 / 플랫폼:** Unity, C#, Firebase / WebGL
 - **GitHub:** <https://github.com/Team-Prepper/Happy-Planet>
 - **플레이:** <https://easy-h.itch.io/Happy-Planet>
@@ -425,7 +448,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ## 행성 소유자에 따른 조작과 데이터 접근 제어
 
-![w:950 흐름도](./image/marp/3b0172ba88925e6c3d2c8ecb78052880ae59cd0c11b4bda52fe3bcf717315fa9.svg)
+![w:950 흐름도](./image/marp/happy-planet-access-control.svg)
 
 사용자는 독립된 유닛 / 자원 / 상태를 가진 행성을 여러 개 보유하고 다른 사용자의 행성을 방문할 수 있습니다. 방문 기능을 제공하면서 다른 사용자의 행성 상태를 변경하지 못하도록 조작과 데이터 접근을 함께 구분했습니다.
 
@@ -445,8 +468,6 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 > Windows PC와 iPhone으로 개발하던 당시에는 iOS 빌드 환경을 마련하기 어려웠습니다. 실제 스마트폰에서 조작을 테스트하고 설치 없이 itch.io 링크로 공유해 피드백을 받기 위해 WebGL을 선택했습니다.
 >
-> 실제 스마트폰에서 회원가입 / 로그인 화면을 테스트하며 **가상 키보드가 입력창을 가리는 문제**를 발견했습니다.
->
 > WebGL 빌드에서 Unity Firebase SDK를 사용할 수 없어 `jslib`로 연동했습니다. 비로그인 사용자는 로컬 JSON 저장으로 오프라인 플레이를 지원했습니다.
 
 ![Happy Planet 로그인 화면](./image/happy-planet/sign-in.png)
@@ -461,7 +482,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ### 플랫폼별 접근 흐름
 
-![w:450 플랫폼마다 다른 데이터 접근 방식](./image/marp/0f78100062201abc19f0d0e5832ace5ab9ede1ad7d47ec076fbf3e68d591d06d.svg)
+![w:450 플랫폼마다 다른 데이터 접근 방식](./image/marp/happy-planet-platform-data-access.svg)
 
 ### 사용자 식별과 클라우드 저장
 
@@ -484,13 +505,13 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ### 유닛 변경 이벤트의 취소 / 재실행
 
-![w:540 유닛 변경 이벤트의 취소 / 재실행 흐름도](./image/marp/b1e56b80b93dc55cf6707ec20a40cce75fde36d43ad96f111747fb3a0aa8ddd9.svg)
+![w:540 유닛 변경 이벤트의 취소 / 재실행 흐름도](./image/marp/happy-planet-event-rewind.svg)
 
 유닛 생성 / 레벨 업 / 삭제 시각을 기록합니다. 게임 시간이 이벤트 시각보다 과거로 이동하면 취소하고, 다시 그 시각을 지나면 재실행합니다. 역행 후 새 행동을 하면 로그 커서부터 새 기록을 쓰고 유효 범위를 갱신합니다.
 
 ### 반복 재화의 생산과 회수
 
-![w:540 반복 재화의 생산과 회수 흐름도](./image/marp/9c27d322a1b3b65ad6f625c04684a6aa9012d8846b773745a23d854f9a35e50e.svg)
+![w:540 반복 재화의 생산과 회수 흐름도](./image/marp/happy-planet-resource-production.svg)
 
 생성 시각, 마지막 획득 시각, 생산 주기와 수명으로 현재 게임 시간에 맞는 생산분을 계산합니다. 시간이 진행되면 생산분을 얻고, 역행하면 회수합니다.
 
@@ -522,12 +543,14 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 포스트아포칼립스 환경에서 아이템 수집 / 조합과 전투를 통해 생존하는 게임입니다.
 
-- **개발 형태:** 팀 프로젝트
+- **개발 형태:** 팀 프로젝트 (5명)
 - **역할:** 아이템 시스템, 차량 탑승 / 하차, 저장 / 불러오기, 코드 리팩토링 담당
+- **개발 기간:** 2024.02–11 / 2025.04~ 리팩토링
 - **기술 / 플랫폼:** Unreal Engine 5.3 / Windows
 - **수상:** 2024년 프로젝트 챌린지 우수상  
   경북형 인재양성-취업연계 메타버스 아카데미
 - **GitHub:** <https://github.com/Team-Prepper/BottomLess/tree/Refactoring>
+- **플레이 영상:** <https://easy-h.github.io/portfolio/video/BottomLess.mp4>
 
 ![w:530 move 스크린샷](./image/bottomless/move.png) ![w:530 car 스크린샷](./image/bottomless/car.png)
 
@@ -552,7 +575,6 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 공통 전투는 `UBCombatComponent`로 옮겼습니다.
 이를 상속한 `UUnrealCombatComponent`에 서버 RPC / 멀티캐스트 / 복제를 모았습니다.
-기본 컴포넌트도 Unreal 타입을 사용합니다.
 
 ---
 
@@ -564,7 +586,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ### 무기의 책임 분리
 
-![w:540 AWeapon이 목표 좌표 계산과 공격 실행을 위임하는 구조](./image/marp/e54ad0be4b47842dbcff55e894aacabd92f9988785e86c88105bd17d27edc07c.svg)
+![w:540 AWeapon이 목표 좌표 계산과 공격 실행을 위임하는 구조](./image/marp/bottomless-weapon-targeting-attacking.svg)
 
 기존 산탄총 클래스는 산포 좌표 생성부터 트레이스와 명중 수 합산까지 맡았습니다.
 새 `AWeapon`은 `Targeting->GetTarget()`으로 좌표 배열을 받아 `Attacking->Fire()`에 전달합니다.
@@ -585,7 +607,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ### 아이템 정의와 효과 실행
 
-![w:540 아이템의 표시 정보와 사용 효과를 분리한 구조](./image/marp/fa52ba0dda714a4857a44e790d855576357e889633c509dfa37ba94808c80856.svg)
+![w:540 아이템의 표시 정보와 사용 효과를 분리한 구조](./image/marp/bottomless-item-data-effect-slides.svg)
 
 `FItemMeta`는 이름 / 아이콘 / 생성 클래스를 보관하고, `ItemManager`는 정보 조회와 액터 생성을 맡습니다.  
 `FItem::Use()`는 문자열에서 생성한 효과 객체를 실행합니다.
@@ -594,7 +616,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ### 제작 조회 방식의 변화
 
-![w:540 재료 코드 기준 조회에서 결과 아이템 기준 조회로 변경한 흐름](./image/marp/5c25e20473ee5bdfb198b4bf3fab04585b72003f65f70e9774beaeb94188c094.svg)
+![w:540 재료 코드 기준 조회에서 결과 아이템 기준 조회로 변경한 흐름](./image/marp/bottomless-crafting-lookup.svg)
 
 초기에는 재료 두 개의 코드를 일정한 순서로 묶어 키로 사용했습니다. 변경 후에는 결과 아이템별로 필요한 재료를 조회하고, 인벤토리에서 재료별 보유 개수를 확인합니다.
 
@@ -611,6 +633,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 - **기술:** C++, DirectX 11, HLSL, JSON
 - **참고 자료:** Rastertek DirectX 11 튜토리얼  
   <https://www.rastertek.com/tutdx11win10.html>
+- **직접 설계:** Shader Reflection으로 버퍼 크기 / 슬롯 조회
 - **GitHub:** <https://github.com/easy-h/EHRenderer>
 
 ![w:530 texture 스크린샷](./image/ehrenderer/texture.png) ![w:530 lightmap 스크린샷](./image/ehrenderer/lightmap.png)
@@ -625,7 +648,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 
 ### 버퍼 크기와 바인딩 슬롯 조회
 
-![w:540 Shader Reflection부터 GPU 상수 버퍼 생성 및 바인딩까지의 흐름](./image/marp/e61eff2ae32005c649bea4e5ab3196de0dfd8cf63da2a6fa2a548f8225d96b82.svg)
+![w:540 Shader Reflection부터 GPU 상수 버퍼 생성 및 바인딩까지의 흐름](./image/marp/ehrenderer-shader-reflection.svg)
 
 - 쉐이더별 수동 처리를 범용 `DX11Shader`로 옮겼습니다.
 - VS / PS 바이트코드에 `D3DReflect()`를 호출해 `bufferDesc.Size`와 `bindDesc.BindPoint`를 읽습니다.
@@ -638,7 +661,7 @@ C++ / DirectX 11로는 쉐이더 데이터 전달과 머티리얼 구조를 학�
 | [0, 4)        | `float fadeAmount` | 4바이트  |
 | [4, 16)       | `float3 padding`   | 12바이트 |
 
-Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터는 변수별 오프셋 조회 없이 JSON 배열 순서대로 연속 복사해 총 16바이트를 구성합니다.
+Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터는 JSON 배열 순서대로 연속 복사해 총 16바이트를 구성합니다.
 
 ---
 
@@ -650,7 +673,7 @@ Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터�
 
 ### 공유 쉐이더와 개별 속성
 
-![w:540 두 머티리얼이 쉐이더를 공유하고 그리기 직전에 각자의 CPU 데이터를 업로드하는 흐름](./image/marp/0662f983c967e1f98c7eaf39e88185625ea394556d4e8a83d263e3a71ea8e1a7.svg)
+![w:540 두 머티리얼이 쉐이더를 공유하고 그리기 직전에 각자의 CPU 데이터를 업로드하는 흐름](./image/marp/ehrenderer-material-data.svg)
 
 `Material::Initialize()`에서 JSON의 쉐이더 이름으로 공유 객체를 조회합니다. CPU 속성은 머티리얼별 `_slotInfor`에 보관합니다.
 
@@ -669,14 +692,14 @@ Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터�
 
 ### JSON 속성으로 CPU 버퍼 구성
 
-![w:540 JSON 속성으로 CPU 버퍼 구성 흐름도](./image/marp/7697bf8a902c1a1f33428545cba40d5fa478cc116db35c22dbae746a28879e2d.svg)
+![w:540 JSON 속성으로 CPU 버퍼 구성 흐름도](./image/marp/ehrenderer-json-buffer.svg)
 
 머티리얼 JSON의 타입과 값을 CPU 데이터로 변환하고, 렌더 시 상수 버퍼로 전달하도록 구성했습니다.
 속성이 지정된 CPU 버퍼는 값 초기화한 뒤 데이터를 복사해, 기록하지 않은 영역이 0으로 유지되도록 했습니다.
 
 ### 생략한 상수 버퍼의 초기화
 
-![w:540 생략한 상수 버퍼의 초기화 흐름도](./image/marp/93da5b71385c4fa31c55a389bc3e7f6757aa6b27abf2bd8efaa0979f335c585a.svg)
+![w:540 생략한 상수 버퍼의 초기화 흐름도](./image/marp/ehrenderer-buffer-reset.svg)
 
 생략한 일반 속성 버퍼는 `Material::Render()`에서 `ResetSlot()`을 호출해 0으로 초기화합니다. 전략이 담당하는 슬롯과 행렬 버퍼 슬롯은 이 초기화 대상에서 제외됩니다.
 
@@ -690,32 +713,40 @@ Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터�
 
 ### Arena Invader
 
-- **개요:** Unity 턴제 보드 게임
-- **기여:** 기물 이동 / 도착 이벤트 모듈화, 주사위 동기화, AI / 사용자 조작 분리
-- 2024년 경북 게임인 게임잼 2등
+- **Unity 턴제 보드 게임**
+- 기물 이동 / 도착 이벤트 모듈화
+- RPC와 시드값 공유로 주사위 동기화
+- AI / 사용자 조작 분리
+- 4명 팀, 3일 게임잼 2등 (2024.11)
+- <https://easy-h.itch.io/arena-invader>
 
 ### EHTool
 
-- **개요:** Unity 개발 보조 도구
-- **기여:** 다국어 UI, UI 우선순위 관리, JSON/XML 데이터 접근 모듈 구현
+- **Unity 개발 보조 도구**
+- 다국어 UI, UI 우선순위 관리
+- JSON / XML 데이터 접근 모듈
 - Happy Planet / Arena Invader에 활용
 
 ### The Sixth Legend
 
-- **개요:** Unity 멀티플레이 턴제 RPG
-- **기여:** 캐릭터 조작 인터페이스 분리, 로컬 / 네트워크 플레이 지원
+- **Unity 멀티플레이 턴제 RPG**
+- 캐릭터 조작 인터페이스 분리
+- 로컬 / 네트워크 플레이 지원
 
 ### Super Pong Bros
 
-- **개요:** Unity 아케이드 게임
-- **기여:** 오브젝트 풀링, ScriptableObject 기반 퀘스트 / 페이즈 데이터 관리
+- **Unity 아케이드 게임**
+- 오브젝트 풀링
+- ScriptableObject로 퀘스트 / 페이즈 관리
 
 ### Cross Number
 
-- **개요:** Unity 수식 퍼즐 게임
-- **기여:** 수식 계산 / 클리어 검증, WebGL Firebase 연동
+- **Unity 수식 퍼즐 게임**
+- 수식 계산 / 클리어 검증
+- WebGL Firebase 연동
 
 ### Student Survivor
 
-- **개요:** Unity 뱀서라이크 게임
-- **기여:** 인터페이스 기반 퀘스트 / 보상 시스템, UI 접근 구조 설계
+- **Unity 뱀서라이크 게임**
+- 인터페이스 기반 퀘스트 / 보상 시스템
+- UI 접근 구조 설계

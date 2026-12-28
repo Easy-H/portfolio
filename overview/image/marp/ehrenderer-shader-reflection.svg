@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="156" viewBox="0 0 660 156" font-family="Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="17" fill="#111">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#51419a"/></marker></defs>
+<rect x="1" y="2" width="176" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="89.0" y="31.0" text-anchor="middle">VS / PS 바이트코드</text>
+<text x="89.0" y="53.0" text-anchor="middle">Shader Reflection</text>
+<rect x="233" y="2" width="176" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="321.0" y="31.0" text-anchor="middle">버퍼 전체 크기</text>
+<text x="321.0" y="53.0" text-anchor="middle">바인딩 슬롯 조회</text>
+<rect x="233" y="86" width="176" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="321.0" y="115.0" text-anchor="middle">JSON 배열 순서로</text>
+<text x="321.0" y="137.0" text-anchor="middle">CPU 데이터 복사</text>
+<rect x="477" y="44" width="182" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="568.0" y="73.0" text-anchor="middle">GPU 상수 버퍼</text>
+<text x="568.0" y="95.0" text-anchor="middle">생성 / 바인딩</text>
+<path d="M177 36H231" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M409 36H443V68H475" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M409 120H443V88H475" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

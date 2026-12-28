@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="156" viewBox="0 0 660 156" font-family="Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="17" fill="#111">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#51419a"/></marker></defs>
+<rect x="1" y="44" width="128" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="65.0" y="73.0" text-anchor="middle">공유</text>
+<text x="65.0" y="95.0" text-anchor="middle">쉐이더</text>
+<rect x="165" y="2" width="148" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="239.0" y="31.0" text-anchor="middle">머티리얼 A</text>
+<text x="239.0" y="53.0" text-anchor="middle">CPU 데이터</text>
+<rect x="165" y="86" width="148" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="239.0" y="115.0" text-anchor="middle">머티리얼 B</text>
+<text x="239.0" y="137.0" text-anchor="middle">CPU 데이터</text>
+<rect x="349" y="2" width="142" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="420.0" y="31.0" text-anchor="middle">그리기 직전</text>
+<text x="420.0" y="53.0" text-anchor="middle">SetSlot</text>
+<rect x="349" y="86" width="142" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="420.0" y="115.0" text-anchor="middle">그리기 직전</text>
+<text x="420.0" y="137.0" text-anchor="middle">SetSlot</text>
+<rect x="527" y="44" width="132" height="68" rx="5" fill="#eeebfa" stroke="#b9b0dd"/>
+<text x="593.0" y="73.0" text-anchor="middle">공유 GPU</text>
+<text x="593.0" y="95.0" text-anchor="middle">상수 버퍼</text>
+<path d="M129 68H147V36H163" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M129 88H147V120H163" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M313 36H347" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M313 120H347" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M491 36H509V68H525" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M491 120H509V88H525" fill="none" stroke="#51419a" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>
