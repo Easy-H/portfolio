@@ -22,16 +22,20 @@ style: |
   img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
   img[alt~="shot"] { height: 430px; margin: 0 8px 16px; border-radius: 8px; }
   p:has(img[alt~="shot"]) { text-align: center; }
+  section.intro { font-size: 27px; }
   section.dense { font-size: 25px; }
   section.dense img[alt~="diagram"] { max-height: 210px; }
 ---
+
+<!-- _class: intro -->
 
 ## Happy Planet
 
 행성을 회전시켜 시간을 조작하고, 유닛을 배치해 자원을 관리하는 시뮬레이션 게임
 
 - **담당:** 전체 시스템 설계 / 개발, UI 설계, Firebase 연동
-- **기술:** Unity, C#, Firebase, EHTool / WebGL
+- **기술:** Unity, C#, Firebase, EHTool
+- **플랫폼:** WebGL
 - **기간:** 2022년 해커톤 초기 버전, 2023.08 ~ 2024.12 전면 개편, 이후 유지보수
 - **수상:** 2022년 경북 게임인 해커톤 4등(팀: IXXP)
 

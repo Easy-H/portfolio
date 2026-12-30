@@ -30,7 +30,8 @@ style: |
 아이템 수집 / 조합과 전투로 생존하는 TPS 게임
 
 - **개발:** 5명 팀 프로젝트
-- **기술:** Unreal 5.3, Unreal Network, Chaos Vehicles / Windows
+- **기술:** Unreal 5.3, Unreal Network, Chaos Vehicles
+- **플랫폼:** Windows
 - **기간:** 2024.02 ~ 2024.11, 2025.04부터 리팩토링
 - **수상:** 2024년 경북형 인재양성-취업연계 메타버스 아카데미 프로젝트 챌린지 우수상
 
