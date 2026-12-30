@@ -2,91 +2,95 @@
 title: Bottomless
 date: 2024-12-12
 tags: [팀 프로젝트, 게임]
+marp: true
+size: 16:9
+style: |
+  section {
+    place-content: flex-start;
+    justify-content: flex-start;
+    padding: 48px 56px;
+    font-size: 24px;
+    background: var(--slide-bg, #fff);
+    color: var(--text-main, #222);
+    --fgColor-default: var(--text-main, #222);
+    --fgColor-accent: var(--accent-color, #0969da);
+    --bgColor-muted: var(--secondary-bg, #f6f8fa);
+    --bgColor-neutral-muted: var(--accent-soft, #818b981f);
+    --borderColor-default: var(--border-color, #d1d9e0);
+  }
+  h2 { margin: 0 0 20px; color: var(--text-main, #222); }
+  h3 { color: var(--text-main, #222); }
+  img[alt~="diagram"] { display: block; margin: 0 auto 16px; padding: 12px; border-radius: 12px; background: #fff; }
+  .demo { float: right; width: 52%; margin-left: 24px; border-radius: 12px; }
+  img[alt~="shot"] { width: 49%; }
+  img[alt~="diagram"] { box-sizing: border-box; max-width: 100%; height: auto !important; max-height: 34cqi; width: auto; object-fit: contain; }
+  @container (min-width: 641px) {
+    section:not(#_) { padding: 28px 48px; }
+    section:not(#_) h2 { margin: 0 0 10px; }
+    section:not(#_) :is(p, ul) { margin-top: 4px; margin-bottom: 4px; }
+    img[alt~="diagram"] { max-height: 17cqi; margin-bottom: 8px; padding: 8px; }
+  }
+  @container (max-width: 640px) {
+    .demo { float: none; display: block; width: 100%; margin: 0 0 12px; }
+    img[alt~="shot"] { width: 100%; margin: 0 0 8px; }
+    img[alt~="diagram"] { max-height: none; width: 100%; }
+  }
 ---
 
-## 게임 개요
+<video class="demo" controls><source src="/video/BottomLess.mp4" type="video/mp4">Your browser does not support the video tag.</video>
 
-#### 장르
-- TPS
-- 생존
+## Bottomless
 
-#### 플랫폼
-- Windows
+아이템 수집 / 조합과 전투로 생존하는 TPS 게임
 
-#### 개발 기간
-- 게임 플레이 : 2024-02-21 ~ 2024-11-20
-- 기타 리팩토링 및 유지보수: 2025-04-03 ~ 진행중
+- **개발:** 5명 팀 프로젝트
+- **기술:** Unreal 5.3, Unreal Network, Chaos Vehicles / Windows
+- **기간:** 2024.02 ~ 2024.11, 2025.04부터 리팩토링
+- **수상:** 2024년 경북형 인재양성-취업연계 메타버스 아카데미 프로젝트 챌린지 우수상
 
 ---
 
-## 게임 개요
+## 게임 소개와 담당
 
-#### 사용 도구
-- Unreal 5.3
-  - Unreal Network: 네트워크 환경 구현에 사용
-  - Chaos Vehicles: 탈것 기능 구현에 사용
+**Bottomless**는 좀비가 창궐한 포스트아포칼립스 세계에서 생존하는 생존 TPS 게임입니다. 허기, 갈증 수치를 보완하기 위해 아이템을 수집, 조합, 사용하며 생존합니다. 서바이벌 모드와 데스매치 모드를 제공합니다.
 
----
-
-## 게임 개요
-
-#### 담당
+### 담당
 - 아이템 시스템 프로그래밍
 - 탈것 이동 프로그래밍
 - 저장, 불러오기 기능 프로그래밍
 - 기타 코드 리팩토링
 - RestAPI를 이용한 인공지능 API 사용
 
-#### 수상
-- 2024년 경북형 인재양성-취업연계 메타버스 아카데미 프로젝트 챌린지 우수상
+---
+
+## 게임 화면
+
+![shot 캐릭터 이동](../../overview/image/bottomless/move.png) ![shot 차량 탑승](../../overview/image/bottomless/car.png)
 
 ---
 
-## 게임 소개
+## 아이템 데이터와 효과
 
-**Bottomless**는 좀비가 창궐한 포스트아포칼립스 세계에서 생존하는 생존 FPS 게임입니다. 허기, 갈증 수치를 보완하기 위해 아이템을 수집, 조합, 사용하며 생존합니다. 서바이벌 모드와 데스매치 모드를 제공합니다.
+![diagram 아이템 데이터와 효과 구조 h:220](../../overview/image/marp/bottomless-item-data-effect-document.svg)
 
----
-
-## 주요 기능 및 기여
-
-### 아이템 정보 관리
-- 싱글톤 패턴으로 구현된 `ItemManager`을 통해 아이템, 아이템 조합 정보 접근의 일관된 경로 제공
-- 아이템 정보를 `FItemMetaData`와 `FItemData`로 분리하여 저장, 관리
-    - `FItemMetaData`에 아이템의 이름, 아이콘, 설명 저장
-    - `FItemData`에 아이템 효과를 문자열로 저장
-    - 메타 데이터에만 필요한 경우 불필요한 아이템 효과 데이터 로딩 방지
-        - 메모리 사용량 최적화 및 조회 성능 향상
+- `FItemData`는 아이템 코드, 효과, 메타데이터를 연결하고 `FItemMeta`는 이름, 아이콘, 생성 클래스를 보관
+- 싱글톤 `ItemManager`가 표시 정보 조회와 아이템 액터 생성의 진입점을 제공
+- 효과 문자열을 효과 객체로 변환해 실행
+    - `Drink:20`은 `DrinkEffect(20)`으로 변환되고, 사용하면 `IPlayerAbility::Drink(20)`을 호출
 
 ---
 
-## 주요 기능 및 기여
+## 아이템 제작 정보
 
-### 아이템 정보 관리
-- 아이템 효과를 인터페이스로 추상화
-    - 예시: 체력 회복, 갈증도 회복, 허기 회복
-    - 새로운 아이템 효과 추가의 용의성 확보
-    - 팩토리 패턴을 이용하여 문자열로 저장된 아이템 효과를 인스턴스화
-      - 코드 수정 없이 데이터만으로 새로운 아이템 효과 추가/변경할 수 있는 유연성 확보
+![diagram 제작 조회 방식 비교 h:220](../../overview/image/marp/bottomless-crafting-lookup.svg)
 
----
-
-## 주요 기능 및 기여
-
-### 아이템 정보 관리
-- 아이템 조합 정보 관리
-    - 아이템 조합 정보를 `FItemConbinationData`에 저장
-        - 조합에 사용되는 두 아이템의 ItemCode와 조합에 필요한 두 아이템의 개수
-    - 아이템 조합에 사용되는 두 `ItemCode`의 합 문자열을 키로 하는 TMap을 이용하여 조합 레시피를 효율적으로 탐색
-        - 문자열의 합은 두 `ItemCode` 중 정렬 상 앞서 나오는 ItemCode를 앞으로 하여 합성
-             - 여러 아이템 조합 확인 과정을 감소
-        - `TMap<FString, FItemCombinationDatas>`
-- 인벤토리 구현
-    - `Item Code`를 키, 아이템 개수를 Value로 하는 TMap을 이용하여 인벤토리 구현
+- 초기에는 두 재료 코드를 일정한 순서로 연결해, 입력 순서가 달라도 같은 키로 결과 아이템을 조회
+- 이후 결과 아이템 코드를 키로 재료와 필요 개수를 조회하도록 변경
+- 인벤토리는 아이템 코드를 키, 보유 개수를 값으로 관리
 
 ---
 
-## 주요 기능 및 기여
+## 탈것과 저장 / 불러오기
 
 ### 탈것 시스템 구현
 - `Chaos Vehicles`의 `AWheeledVehiclePawn`에 차량 탑승, 하차 기능 구현
@@ -98,9 +102,8 @@ tags: [팀 프로젝트, 게임]
 
 ---
 
-## 주요 기능 및 기여
+## PlayerController 컴포넌트화
 
-### 리팩토링: PlayerController 기능 컴포넌트화
 - 개선 전: `PlayerController`의 모든 기능을 상속한 한 클래스에 구현
     - `PlayerController`별로 코드의 길이가 김 => 가독성이 떨어짐
     - 코드의 유연성이 떨어짐
@@ -113,40 +116,38 @@ tags: [팀 프로젝트, 게임]
 
 ---
 
-## 주요 기능 및 기여
+## 전투 코드와 네트워크 처리 분리
 
-### 리팩토링: 캐릭터 컴포넌트 네트워크 의존성 제거
-- 개선 전: 캐릭터 컴포넌트가 언리얼 네트워크를 사용하도록 강제됨
-    - 네트워크 처리 및 캐릭터 컴포넌트의 역할이 분리되지 못함
-    - 코드 가독성이 떨어짐
-- 개선: 캐릭터 컴포넌트의 핵심 로직을 기본 클래스로 정의하고, 네트워크 관련 로직은 이를 상속받은 별도의 네트워크 전용 컴포넌트에서 구현
-    - 네트워크 처리 및 캐릭터 컴포넌트의 기능 분리
-    - 네트워크 의존성을 제거
-        - 네트워크 시스템 변경 시 기존 캐릭터 로직의 수정 없이 대응 가능
-    - 코드 가독성 확보
+**초기 개선**
+
+![diagram 초기 공통 전투 구조 h:130](../../overview/image/marp/bottomless-combat-before.svg)
+
+**후속 리팩토링**
+
+![diagram 기본 전투와 네트워크 분리 구조 h:130](../../overview/image/marp/bottomless-combat-after.svg)
 
 ---
 
-## 주요 기능 및 기여
+## 전투 코드와 네트워크 처리 분리
 
-### 리팩토링: 무기 기능 컴포넌트화
-- 개선 전: 무기와 관련된 모든 기능을 `AWeapon` 클래스에 구현
-    - 기존 코드로 제공되지 않는 새로운 형태 무기 개발에 비용 소모
-        - 산탄총의 조준방식 + 투사체의 피격 판정
-    - 코드 가독성이 떨어짐
-- 개선: 무기와 관련된 기능을 항목에 따라 컴포넌트로 분리
-    - 전략 패턴을 적용
-    - 조준 방식, 피격 판정 방식, 조준 효과 컴포넌트 분리
-    - 컴포넌트가 단일 책임을 갖도록 설계
-    - 새로운 형태 무기 개발 비용 감소
-        - 기존 컴포넌트 재사용을 통해 개발 가능
-    - 코드 가독성 개선
+- 초기 개선: `UBaseCombatComponent`에 장착, 발사, 재장전, 조준 등의 공통 기능을 모으고 적 캐릭터의 공격을 연결
+- 후속 리팩토링: 공통 전투 구현을 `UBCombatComponent`로 옮기고, 이를 상속한 `UUnrealCombatComponent`에 서버 RPC, 멀티캐스트, 복제 처리를 분리
+- 기본 전투와 네트워크 동기화의 변경 지점을 나눔
 
 ---
 
-## 주요 기능 및 기여
+## 무기의 목표 계산과 공격 분리
 
-### 리팩토링: AI의 행동 선택을 컨트롤러에서 처리
+![diagram 목표 계산과 공격 분리 구조 h:240](../../overview/image/marp/bottomless-weapon-targeting-attacking.svg)
+
+- 개선 전: 목표 좌표 계산과 공격 처리가 무기 클래스에 함께 구현
+- 개선: `AWeapon`이 `Targeting->GetTarget()`으로 좌표를 받고 `Attacking->Fire()`에 좌표 배열을 전달
+- 카메라 확대, 스나이퍼 위젯, 감도 변경은 별도의 조준 효과 객체(`UObject`)로 처리
+
+---
+
+## AI 행동 선택을 컨트롤러로 이동
+
 - 개선 전: AI의 행동 선택을 액터에서 처리
     - 적 캐릭터로 지정한 경우 플레이 불가능
 - 개선: AI의 행동 선택을 컨트롤러에서 처리

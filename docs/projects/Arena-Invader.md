@@ -30,6 +30,9 @@ tags: [팀 프로젝트, 게임]
 
 ## 게임 개요
 
+#### 구성
+- 4명(개발 2, 기획 / 총무 1, 아트 1)
+
 #### 담당
 - 게임 기획
 - 주사위 동기화 기능
@@ -55,6 +58,15 @@ Arena Invader는 윷놀이의 기물 이동 방식과 AOS의 성장 요소를 �
 - 우선 최소 기능을 먼저 구현
 - 시간이 허락하면 더 높은 완성도를 위한 확장 기능을 교체하거나 추가
 - 좌표 이동, 부드러운 이동, 효과가 동반된 이동을 같은 구조 안에서 단계적으로 확장 가능하게 설계
+
+---
+
+## 게임 화면
+
+![로비 화면](../../overview/image/arena-invader/lobby.png)
+![게임 진행 화면](../../overview/image/arena-invader/play.png)
+![주사위 화면](../../overview/image/arena-invader/dice.png)
+![전투 화면](../../overview/image/arena-invader/battle.png)
 
 ---
 

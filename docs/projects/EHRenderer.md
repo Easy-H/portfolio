@@ -4,35 +4,71 @@ date: 2026-03-09
 tags: [개인 프로젝트, 엔진, DirectX11]
 ---
 
-EHRenderer는 DirectX 11 API를 기반으로, 쉐이더 리플렉션(Shader Reflection) 기술을 활용하여 머티리얼 시스템과 데이터 바인딩을 자동화한 렌더링 엔진입니다. 
-상수 버퍼(Constant Buffer)의 크기와 바인딩 슬롯을 런타임에 조회하여 쉐이더마다 반복되는 작업을 줄이고, 성능 최적화를 위한 리소스 공유 구조를 채택했습니다.
-이 프로젝트는 렌더링 엔진의 동작 원리를 직접 이해하고, 쉐이더 바인딩과 머티리얼 구조를 학습하기 위해 진행한 학습용 프로젝트입니다.
-## 핵심 렌더링 기술
-- **Shader Reflection 기반 자동 바인딩 시스템**
-    - `ID3D11ShaderReflection`으로 쉐이더의 상수 버퍼 이름, 크기, 바인딩 슬롯을 런타임에 조회
-    - 조회한 정보로 상수 버퍼와 입력 레이아웃을 자동 생성해, 쉐이더마다 클래스를 따로 만들지 않도록 구성
-- **Flyweight 패턴 기반 쉐이더 공유 구조**
-    - 동일한 쉐이더 바이너리를 사용하는 객체들이 하나의 쉐이더 인스턴스를 공유하여 메모리 점유율 최적화
-    - 쉐이더는 데이터 전송의 '통로(Slot)' 역할만 수행하고, 실제 상태 값은 각 머티리얼이 독립적으로 소유
+EHRenderer는 렌더링 파이프라인과 쉐이더 데이터 전달 구조를 이해하기 위해 개발한 DirectX 11 학습용 렌더링 엔진입니다.
+[Rastertek 튜토리얼](https://www.rastertek.com/tutdx11win10.html)을 참고했고, 튜토리얼과 달리 Shader Reflection으로 상수 버퍼 크기와 바인딩 슬롯을 조회하는 구조를 직접 설계했습니다.
 
-## 머티리얼 시스템 (EHRenderer.Material)
-- **Data-Driven 머티리얼 아키텍처**
-    - JSON 형식을 통해 쉐이더 속성(Properties)과 텍스처를 정의하고 관리
-    - 머티리얼 초기화 시 쉐이더의 레이아웃을 본떠 자신만의 전용 데이터 블록(Blob)을 생성
-- **부분적 속성 업데이트 및 초기화 로직**
-    - 머티리얼 설정에 포함되지 않은 쉐이더 변수는 자동으로 `0` 또는 기본값으로 초기화
-    - `D3D11_MAP_WRITE_DISCARD`를 활용한 매치(Batch) 단위 상수 버퍼 업데이트로 안정적인 상태 전이 보장
+![텍스처 렌더링 결과](../../overview/image/ehrenderer/texture.png)
+![라이트맵 렌더링 결과](../../overview/image/ehrenderer/lightmap.png)
 
-## DX11Shader 유틸리티
-- **동적 파이프라인 제어**
-    - 정점(VS), 픽셀(PS) 쉐이더의 상수 버퍼 슬롯을 자동으로 추적하고 바인딩 인덱스를 매칭
-    - 입력 레이아웃(Input Layout) 자동 생성: 쉐이더 시그니처 분석을 통해 정점 데이터 형식 결정
-- **상수 버퍼 슬롯 관리**
-    - 쉐이더 내 `cbuffer` 단위의 슬롯 인덱스와 이름을 맵핑하여 문자열 기반의 직관적인 데이터 접근 지원
-    - `SetSlot`, `ResetSlot` 인터페이스를 통한 명시적 메모리 갱신 제어
+## Shader Reflection 기반 상수 버퍼 조회
 
-## 정리
-- **학습**: 렌더링 파이프라인과 쉐이더 리플렉션의 동작 원리를 직접 구현하며 이해
-- **자동화**: 쉐이더 코드 변경 시 C++ 코드를 수정할 필요 없이 리플렉션을 통해 속성 정보를 자동 갱신
-- **유연성**: 다양한 쉐이더 타입에 대응 가능한 제네릭 머티리얼 시스템 구축
-- **최적화**: 중복된 쉐이더 리소스 로드를 방지하고 버퍼 업데이트 비용을 최소화하는 구조 설계
+개별 쉐이더 클래스에서 상수 버퍼를 수동으로 처리하던 구조를 범용 `DX11Shader`로 옮겼습니다.
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 200
+---
+flowchart TB
+    A["VS / PS 바이트코드<br/>Shader Reflection"] --> B["상수 버퍼 전체 크기<br/>바인딩 슬롯 조회"]
+    B --> C["GPU 상수 버퍼 생성<br/>쉐이더 단계별 바인딩"]
+    D["JSON 배열 순서로<br/>CPU 속성 데이터 복사"] --> C
+```
+
+- VS / PS 바이트코드에 `D3DReflect()`를 호출하고 `bufferDesc.Size`로 상수 버퍼 전체 크기를 조회
+- `bindDesc.BindPoint`로 바인딩 슬롯을 저장하고 `VSSetConstantBuffers()`와 `PSSetConstantBuffers()`로 연결
+- 쉐이더 시그니처를 분석해 입력 레이아웃을 자동 생성
+- 머티리얼의 CPU 속성 데이터는 JSON 배열에 정의한 순서대로 연속 복사
+    - 변수별 오프셋 조회와 패딩 자동 처리는 하지 않음
+    - `FadeBuffer`는 `float fadeAmount`와 `float3 padding`으로 선언해 총 16바이트를 구성
+
+## 머티리얼별 CPU 데이터와 상수 버퍼
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 200
+---
+flowchart TB
+    A["이름으로 조회한 공유 쉐이더"] --> B["머티리얼 A<br/>별도 JSON 경로 / CPU 데이터"]
+    A --> C["머티리얼 B<br/>별도 JSON 경로 / CPU 데이터"]
+    B --> D["A를 그리기 직전<br/>SetSlot으로 업로드"]
+    C --> E["B를 그리기 직전<br/>SetSlot으로 업로드"]
+    D --> F["공유 GPU 상수 버퍼 갱신"]
+    E --> F
+```
+
+- `Material::Initialize()`에서 JSON의 쉐이더 이름으로 공유 객체를 조회하고, 머티리얼별로 CPU 속성 데이터를 보관
+- `Material::Render()`는 객체를 그리기 직전에 자신의 값을 `SetSlot()`으로 업로드
+    - 상수 버퍼 갱신에는 `D3D11_MAP_WRITE_DISCARD`를 사용
+- 같은 JSON 경로는 캐시된 `Material` 객체를 공유하므로, 독립된 데이터가 필요한 머티리얼은 JSON 경로를 나눠 구성
+
+## 생략한 속성의 초기화
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 200
+---
+flowchart TB
+    A["JSON 속성 정의"] --> B["값 초기화한 CPU 버퍼에<br/>배열 순서대로 복사"]
+    B --> C["Render에서 SetSlot 호출"]
+    D["일반 속성 버퍼 생략"] --> E["Render에서 ResetSlot 호출<br/>ZeroMemory로 0 초기화"]
+```
+
+- 속성을 지정한 CPU 버퍼는 값 초기화한 뒤 복사해, 기록하지 않은 영역이 0으로 유지
+- 생략한 일반 속성 버퍼는 `ResetSlot()`으로 0 초기화
+    - 전략이 담당하는 슬롯과 행렬 버퍼 슬롯은 대상에서 제외

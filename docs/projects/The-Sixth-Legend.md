@@ -43,6 +43,15 @@ tags: [팀 프로젝트, 게임]
 
 ---
 
+## 게임 화면
+
+![타이틀 화면](../../overview/image/the-sixth-legend/title.png)
+![주사위 화면](../../overview/image/the-sixth-legend/play-dice.png)
+![이동 화면](../../overview/image/the-sixth-legend/play-move.png)
+![공격 화면](../../overview/image/the-sixth-legend/play-attack.png)
+
+---
+
 ## 주요 기능 및 기여
 
 ### 리팩토링: 캐릭터와 캐릭터 조작 인터페이스 분리

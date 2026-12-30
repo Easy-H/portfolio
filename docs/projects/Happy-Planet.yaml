@@ -1,7 +1,4 @@
-view: split
-source:
-  - '<iframe frameborder="0" src="https://itch.io/embed-upload/18423370?color=333333" allowfullscreen="" style="aspect-ratio: 0.6"><a href="https://easy-h.itch.io/happy-planet">Play Happy Planet on itch.io</a></iframe>'
-  - Happy-Planet.md
+view: marp
 thumbnail: /img/portfolio/HappyPlanet.png
 summary: "Unity | Firebase&#10;시뮬레이션 게임&#10;상태: 완료&#10;수상: 경북 게임인 해커톤 2022 4등"
 social:

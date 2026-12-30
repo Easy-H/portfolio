@@ -1,0 +1,53 @@
+/* 프로젝트 본문의 그림은 카드 폭을 넘지 않는다 */
+.portfolio-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* 한 문단에 이어 적은 스크린샷은 두 장씩 나란히 놓는다 */
+.portfolio-body p:has(> img + img) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.portfolio-body p > img + br {
+  display: none;
+}
+
+.portfolio-body pre.mermaid {
+  text-align: center;
+  background: transparent;
+}
+
+/* 반폭 카드에서는 도표가 여백까지 쓴다 */
+.portfolio-card pre.mermaid {
+  margin-inline: -1.25rem;
+  padding: 0;
+}
+
+/* 긴 경로가 카드를 밀어내지 않게 한다 */
+.portfolio-body :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* 좁은 화면에서는 여백을 줄여 도표를 크게 보여준다 */
+@media (max-width: 640px) {
+  .portfolio-body {
+    padding-inline: 0.75rem;
+  }
+  .portfolio-card pre.mermaid {
+    margin-inline: -0.5rem;
+  }
+}
+
+/* 슬라이드 배경을 페이지 배경과 같게 맞춘다 */
+:root {
+  --slide-bg: #fff;
+}
+
+:root[data-theme="dark"] {
+  --slide-bg: var(--primary-bg);
+}

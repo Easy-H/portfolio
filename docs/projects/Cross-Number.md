@@ -45,6 +45,14 @@ tags: [개인 프로젝트, 게임]
 
 ---
 
+## 게임 화면
+
+![타이틀 화면](../../overview/image/cross-number/title.png)
+![퍼즐 플레이 화면](../../overview/image/cross-number/play.png)
+![스테이지 제작 화면](../../overview/image/cross-number/make.png)
+
+---
+
 ## 주요 기능 및 기여
 
 ### 유닛의 위치 제어 및 유닛 위치에 따른 스테이지 클리어 확인 기능
