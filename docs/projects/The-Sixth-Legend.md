@@ -2,38 +2,27 @@
 title: The Sixth Legend
 date: 2023-10-18
 tags: [팀 프로젝트, 게임]
+marp: true
+theme: portfolio
 ---
 
-## 게임 개요
+<!-- _class: dense -->
 
-### 장르
-- 턴제 RPG
-- 멀티 플레이
+## The Sixth Legend
 
-### 플랫폼
-- WebGL
+육각 타일 기반의 멀티플레이 턴제 RPG
 
-#### 개발 기간
-- 게임 플레이 : 2023-09-06 ~ 2023-12-07
-- 기타 리팩토링 및 유지보수: 2024-03-26 ~ 진행중
+- **담당:** UI 설계 / 언어 변경 기능 / 리팩토링
+- **기술**
+    - Unity
+    - Photon Network: 멀티플레이 구조 및 네트워크 플레이 환경
+    - EHTool: UI 관리, 언어 변경 기능에 이용
+- **플랫폼:** WebGL
+- **기간**
+    - 게임 플레이 : 2023-09-06 ~ 2023-12-07
+    - 기타 리팩토링 및 유지보수: 2024-03-26 ~ 진행중
 
----
-
-## 게임 개요
-
-### 사용 도구
-- Unity
-- Photon Network: 멀티플레이 구조 및 네트워크 플레이 환경
-- EHTool: UI 관리, 언어 변경 기능에 이용
-
-### 담당
-- UI 설계
-- 언어 변경 기능
-- 리팩토링
-
----
-
-## 게임 소개
+### 게임 소개
 
 육각 타일 기반의 멀티플레이 턴제 RPG 게임입니다.
 
@@ -45,16 +34,21 @@ tags: [팀 프로젝트, 게임]
 
 ## 게임 화면
 
-![타이틀 화면](../../overview/image/the-sixth-legend/title.png)
-![주사위 화면](../../overview/image/the-sixth-legend/play-dice.png)
-![이동 화면](../../overview/image/the-sixth-legend/play-move.png)
-![공격 화면](../../overview/image/the-sixth-legend/play-attack.png)
+![wide 타이틀 화면](../../overview/image/the-sixth-legend/title.png)
+
+![wide 주사위 화면](../../overview/image/the-sixth-legend/play-dice.png)
 
 ---
 
-## 주요 기능 및 기여
+## 게임 화면
 
-### 리팩토링: 캐릭터와 캐릭터 조작 인터페이스 분리
+![wide 이동 화면](../../overview/image/the-sixth-legend/play-move.png)
+
+![wide 공격 화면](../../overview/image/the-sixth-legend/play-attack.png)
+
+---
+
+## 리팩토링: 캐릭터와 캐릭터 조작 인터페이스 분리
 - 개선 전: 캐릭터 조작이 Photon Network에 종속됨
 	- 캐릭터의 정보를 Photon Network를 이용하여 관리
 	- Photon Network에 접속하지 않는 경우 플레이 불가능
@@ -68,9 +62,7 @@ tags: [팀 프로젝트, 게임]
 
 ---
 
-## 주요 기능 및 기여
-
-### 리팩토링: 캐릭터 조작 방식의 분리 및 유연성 확보
+## 리팩토링: 캐릭터 조작 방식의 분리 및 유연성 확보
 - 개선 전: 캐릭터에 조작 방식이 통합
 	- AI 캐릭터는 AI에 의해서만 조작, 사용자 조작 캐릭터는 사용자에 의해서만 조작
 	- 적 캐릭터와 플레이어블 캐릭터가 분리
@@ -81,13 +73,10 @@ tags: [팀 프로젝트, 게임]
         - 사용자 조작 캐릭터에는 `GUIActionSelector`가 할당
 	- 적 캐릭터로 지정되었던 캐릭터도 조작 가능해짐
 		- 사용자 플레이 캐릭터 선택 구현이 가능해짐
-      
 
 ---
 
-## 주요 기능 및 기여
-
-### 리팩토링: `ScriptableObject`를 이용한 캐릭터, 아이템 정보 관리
+## 리팩토링: `ScriptableObject`를 이용한 캐릭터, 아이템 정보 관리
 - 개선 전: 캐릭터 정보가 캐릭터 프리팹에 저장
 	- 캐릭터, 아이템 정보 수정이 어려움
 	- 캐릭터, 아이템 생성 시 불필요한 정보 포함 => 공간 비용 소모

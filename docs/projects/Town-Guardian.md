@@ -2,14 +2,21 @@
 title: Town Guardian
 date: 2022-09-17
 tags: [참여 프로젝트, 게임]
+marp: true
+theme: portfolio
 ---
 
-<img src="/img/portfolio/TownGuardian.png" alt="Town Guardian" style="display: block; width: 480px; max-width: 100%; margin: 0 auto;">
+## Town Guardian
 
-## 게임 소개
+![wide Town Guardian](/img/portfolio/TownGuardian.png)
+
 - **장르: TPS, 로그라이크**
 - **사용 도구: Unity**
 - **담당: 프로그래밍 일부 (해커톤 수상 이후 참여)**
+
+---
+
+## 게임 소개
 
 망치, 총, 검 등의 다양한 무기를 사용하여 적을 물리치는 3D 로그라이크 게임입니다.
 

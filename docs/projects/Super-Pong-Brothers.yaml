@@ -1,7 +1,7 @@
-view: split
+view: slide
 source:
-  - '<iframe frameborder="0" src="https://itch.io/embed-upload/15313913?color=333333" allowfullscreen="" style="aspect-ratio: 0.45"><a href="https://easy-h.itch.io/superpongbros">Play Super Pong Brosthers on itch.io</a></iframe>'
-  - Super-Pong-Brothers.md
+  - { src: '<div class="demo-fit"><iframe class="fluid" style="--ratio: 0.464" src="https://itch.io/embed-upload/15313913?color=333333" title="Super Pong Brothers 데모" allowfullscreen></iframe></div>', layout: tall }
+  - { src: Super-Pong-Brothers.md, layout: tall }
 thumbnail: /img/portfolio/SuperPongBros.png
 summary: "Unity | Firebase&#10;벽돌깨기, 슈팅&#10;상태: 완료"
 social:

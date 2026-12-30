@@ -1,7 +1,7 @@
-view: split
+view: slide
 source:
-  - '<iframe frameborder="0" src="https://itch.io/embed-upload/16453574" allow="autoplay; fullscreen" style="aspect-ratio: 1.6"><a href="https://easy-h.itch.io/the-sixth-legend">Play The Sixth Legend on itch.io</a></iframe>'
-  - The-Sixth-Legend.md
+  - { src: '<iframe src="https://itch.io/embed-upload/16453574" title="The Sixth Legend 데모" allow="autoplay; fullscreen" allowfullscreen></iframe>', layout: wide }
+  - { src: The-Sixth-Legend.md, layout: tall }
 thumbnail: /img/portfolio/the-sixth-legend.png
 summary: "Unity | Photon&#10;턴제 RPG&#10;상태: 완료"
 social:

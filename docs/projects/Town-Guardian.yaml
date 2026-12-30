@@ -1,3 +1,6 @@
+view: slide
+source:
+  - { src: Town-Guardian.md, layout: tall }
 thumbnail: /img/portfolio/TownGuardian.png
 summary: "Unity&#10;TPS, 로그라이크&#10;수상 이후 일부 참여"
 social:

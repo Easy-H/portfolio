@@ -51,3 +51,32 @@
 :root[data-theme="dark"] {
   --slide-bg: var(--primary-bg);
 }
+
+/* 게임 데모를 슬라이드 틀에 맞춘다. 21px는 itch.io 임베드 아래의 표시줄이다 */
+.demo-fit {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.demo-fit > iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 0;
+  translate: -50% -50%;
+}
+
+/* 폭에 맞춰 늘어나는 게임: --ratio는 게임 화면의 가로 / 세로 */
+.demo-fit > iframe.fluid {
+  width: min(100cqw, (100cqh - 21px) * var(--ratio));
+  height: calc(min(100cqw, (100cqh - 21px) * var(--ratio)) / var(--ratio) + 21px);
+}
+
+/* 크기가 고정된 게임(600×900): 통째로 줄인다. tan(atan2())는 길이의 비를 구한다 */
+.demo-fit > iframe.fixed {
+  width: 600px;
+  height: 900px;
+  scale: tan(atan2(min(100cqw, 100cqh * 2 / 3), 600px));
+}

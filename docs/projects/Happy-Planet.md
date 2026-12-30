@@ -3,28 +3,7 @@ title: Happy Planet
 date: 2024-07-14
 tags: [개인 프로젝트, 게임]
 marp: true
-style: |
-  section {
-    place-content: flex-start;
-    justify-content: flex-start;
-    padding: 56px;
-    font-size: 28px;
-    background: var(--slide-bg, #fff);
-    color: var(--text-main, #222);
-    --fgColor-default: var(--text-main, #222);
-    --fgColor-accent: var(--accent-color, #0969da);
-    --bgColor-muted: var(--secondary-bg, #f6f8fa);
-    --bgColor-neutral-muted: var(--accent-soft, #818b981f);
-    --borderColor-default: var(--border-color, #d1d9e0);
-  }
-  h2 { margin: 0 0 24px; color: var(--text-main, #222); }
-  h3 { margin: 28px 0 12px; color: var(--text-main, #222); }
-  img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
-  img[alt~="shot"] { height: 430px; margin: 0 8px 16px; border-radius: 8px; }
-  p:has(img[alt~="shot"]) { text-align: center; }
-  section.intro { font-size: 27px; }
-  section.dense { font-size: 25px; }
-  section.dense img[alt~="diagram"] { max-height: 210px; }
+theme: portfolio
 ---
 
 <!-- _class: intro -->

@@ -3,26 +3,7 @@ title: Bottomless
 date: 2024-12-12
 tags: [팀 프로젝트, 게임]
 marp: true
-style: |
-  section {
-    place-content: flex-start;
-    justify-content: flex-start;
-    padding: 56px;
-    font-size: 28px;
-    background: var(--slide-bg, #fff);
-    color: var(--text-main, #222);
-    --fgColor-default: var(--text-main, #222);
-    --fgColor-accent: var(--accent-color, #0969da);
-    --bgColor-muted: var(--secondary-bg, #f6f8fa);
-    --bgColor-neutral-muted: var(--accent-soft, #818b981f);
-    --borderColor-default: var(--border-color, #d1d9e0);
-  }
-  h2 { margin: 0 0 24px; color: var(--text-main, #222); }
-  h3 { margin: 28px 0 12px; color: var(--text-main, #222); }
-  img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
-  img[alt~="shot"] { display: block; width: 100%; margin-bottom: 16px; border-radius: 12px; }
-  section.dense { font-size: 24px; }
-  section.dense img[alt~="diagram"] { max-height: 180px; }
+theme: portfolio
 ---
 
 ## Bottomless
@@ -52,8 +33,6 @@ style: |
 
 ---
 
-<!-- _class: dense -->
-
 ## 아이템 데이터와 효과
 
 ![diagram 아이템 데이터와 효과 구조](../../overview/image/marp/bottomless-item-data-effect-document.svg)
@@ -63,7 +42,9 @@ style: |
 - 효과 문자열을 효과 객체로 변환해 실행
     - `Drink:20`은 `DrinkEffect(20)`으로 변환되고, 사용하면 `IPlayerAbility::Drink(20)`을 호출
 
-### 아이템 제작 정보
+---
+
+## 아이템 제작 정보
 
 ![diagram 제작 조회 방식 비교](../../overview/image/marp/bottomless-crafting-lookup.svg)
 
