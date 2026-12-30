@@ -3,13 +3,12 @@ title: Happy Planet
 date: 2024-07-14
 tags: [개인 프로젝트, 게임]
 marp: true
-size: 16:9
 style: |
   section {
     place-content: flex-start;
     justify-content: flex-start;
-    padding: 48px 56px;
-    font-size: 24px;
+    padding: 56px;
+    font-size: 28px;
     background: var(--slide-bg, #fff);
     color: var(--text-main, #222);
     --fgColor-default: var(--text-main, #222);
@@ -18,14 +17,14 @@ style: |
     --bgColor-neutral-muted: var(--accent-soft, #818b981f);
     --borderColor-default: var(--border-color, #d1d9e0);
   }
-  h2 { margin: 0 0 20px; color: var(--text-main, #222); }
-  h3 { color: var(--text-main, #222); }
-  img[alt~="diagram"] { display: block; margin: 0 auto 16px; padding: 12px; border-radius: 12px; background: #fff; }
-  .demo { float: right; width: 372px; height: 620px; margin-left: 40px; border: 0; border-radius: 16px; }
-  img[alt~="shot"] { height: 420px; margin-right: 8px; }
+  h2 { margin: 0 0 24px; color: var(--text-main, #222); }
+  h3 { margin: 28px 0 12px; color: var(--text-main, #222); }
+  img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
+  img[alt~="shot"] { height: 430px; margin: 0 8px 16px; border-radius: 8px; }
+  p:has(img[alt~="shot"]) { text-align: center; }
+  section.dense { font-size: 25px; }
+  section.dense img[alt~="diagram"] { max-height: 210px; }
 ---
-
-<iframe class="demo" src="https://itch.io/embed-upload/18423370?color=333333" title="Happy Planet 데모" allowfullscreen></iframe>
 
 ## Happy Planet
 
@@ -36,9 +35,7 @@ style: |
 - **기간:** 2022년 해커톤 초기 버전, 2023.08 ~ 2024.12 전면 개편, 이후 유지보수
 - **수상:** 2022년 경북 게임인 해커톤 4등(팀: IXXP)
 
----
-
-## 게임 소개
+### 게임 소개
 
 2022년 경북 게임인 해커톤에서 4등을 수상한 작품(팀: IXXP)을 2023년 8월부터 크게 개편한 게임입니다.
 
@@ -60,7 +57,7 @@ style: |
 
 ## 행성 소유자에 따른 접근 제어
 
-![diagram 접근 제어 흐름 h:200](../../overview/image/marp/happy-planet-access-control.svg)
+![diagram 접근 제어 흐름](../../overview/image/marp/happy-planet-access-control.svg)
 
 - `IPlayground`를 통해 소유자와 방문자의 조작 방식을 구분
     - 자신의 행성은 조작할 수 있고, 다른 사용자의 행성은 관찰만 가능
@@ -72,9 +69,11 @@ style: |
 
 ---
 
+<!-- _class: dense -->
+
 ## WebGL과 플랫폼별 데이터 접근
 
-![diagram 플랫폼별 데이터 접근 구조 h:240](../../overview/image/marp/happy-planet-platform-data-access.svg)
+![diagram 플랫폼별 데이터 접근 구조](../../overview/image/marp/happy-planet-platform-data-access.svg)
 
 - 실제 스마트폰에서 조작과 게임 경험을 확인하고 다른 사람의 피드백을 받고자 함
     - 개발 환경은 Windows PC와 iPhone이었고, Mac이 없어 iOS 빌드 환경을 마련하기 어려웠음
@@ -87,7 +86,7 @@ style: |
 
 ## 시간 역행: 유닛 변경 이벤트
 
-![diagram 이벤트 취소와 재실행 흐름 h:150](../../overview/image/marp/happy-planet-event-rewind.svg)
+![diagram 이벤트 취소와 재실행 흐름](../../overview/image/marp/happy-planet-event-rewind.svg)
 
 - 매 시점의 전체 상태를 저장하는 대신, WAL의 변경 로그 복구 방식에서 착안해 유닛 변경 이벤트를 기록
     - 역행과 재실행이 빈번한 구조에서는 변경 로그를 누적하는 방식이 더 적합
@@ -98,7 +97,7 @@ style: |
 
 ## 시간 역행: 재화 생산과 회수
 
-![diagram 재화 생산 흐름 h:130](../../overview/image/marp/happy-planet-resource-production.svg)
+![diagram 재화 생산 흐름](../../overview/image/marp/happy-planet-resource-production.svg)
 
 - 발생 빈도가 높은 재화 획득은 이벤트 로그에서 제외해 저장 공간과 저장 시간을 절약하고 중복 발생을 방지
 - **역행:** 현재 게임 시간이 마지막 획득 시각보다 과거가 되면 해당 획득을 취소
@@ -108,6 +107,8 @@ style: |
 
 ---
 
+<!-- _class: dense -->
+
 ## `ScriptableObject` 유닛 데이터 관리
 
 - 싱글톤 패턴으로 구현한 UnitManager를 통해 모든 유닛에 대한 일관된 접근 포인트 제공
@@ -116,22 +117,20 @@ style: |
     - 런타임 시 불필요한 메모리 할당을 줄임
     - 디자이너, 기획자가 코드 수정 없이 유닛 데이터를 손쉽게 생성, 수정 가능
 
----
+### Firebase 연동 구조
 
-## Firebase 연동 구조
-
-### Firebase Authentication
+#### Firebase Authentication
 
 - 유저는 Firebase 인증을 통해 식별됨
 - UID를 기반으로 행성 및 데이터 기록
 
-### Firestore
+#### Firestore
 
 - 이벤트 로그 저장  
     - 예: `"users"/{UID}/log/{PlanetID}/`
 - 각 로그는 유닛 변경 이벤트만 포함 (자원 획득 제외)
 
-### Realtime Database
+#### Realtime Database
 
 - `/metadata/{UID}/{PlanetID}`에 현재 게임 시간 및 자원 상태 저장
 - 행성의 재화 정보, 시간 정보를 저장

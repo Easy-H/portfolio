@@ -1,4 +1,7 @@
-view: marp-reactive
+view: slide
+source:
+  - /video/BottomLess.mp4
+  - { src: Bottomless.md, layout: tall }
 thumbnail: /img/portfolio/Bottomless.png
 summary: "Unreal&#10;생존 게임&#10;상태: 완료&#10;수상: 경북형 인재양성-취업연계 메타버스 아카데미 프로젝트 챌린지 우수상"
 social:
