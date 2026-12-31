@@ -16,4 +16,4 @@ concurrency:
 
 jobs:
   site:
-    uses: chess-freak/underpromotion/.github/workflows/build.yml@main
+    uses: chess-freak/underpromotion/.github/workflows/build.yml@2c51be09f23e6ba7cdc6800e2c093eb25311d1ed # 2026-12-31의 빌더 main. 올리려면 빌드를 확인하고 바꾼다
