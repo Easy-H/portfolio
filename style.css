@@ -1,3 +1,29 @@
+/* 게임 카드의 16:9 영역을 각 썸네일의 배경으로 채운다 */
+#portfolio .card-image:has(> img[src$="/AI.png"]) {
+  position: relative;
+  isolation: isolate;
+  background: #293332;
+}
+
+#portfolio .card-image:has(> img[src$="/AI.png"])::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  background: url("img/portfolio/AI.png") center / cover;
+  filter: blur(18px) brightness(0.58);
+}
+
+#portfolio .card-image:has(> img[src$="/CrossNumber.png"]) { background: #fff; }
+#portfolio .card-image:has(> img[src$="/StudentSurvivor.jpg"]) { background: #fefefe; }
+#portfolio .card-image:has(> img[src$="/SuperPongBros.png"]) { background: #3f0b85; }
+#portfolio .card-image:has(> img[src$="/the-sixth-legend.png"]) { background: #5a9aa8; }
+#portfolio .card-image:has(> img[src$="/TownGuardian.png"]) { background: #efc84a; }
+
+.box-modal:has(> .img-modal[src$="/cv-val.png"]) {
+  background-color: #0c0f17;
+}
+
 /* 프로젝트 본문의 그림은 카드 폭을 넘지 않는다 */
 .portfolio-body img {
   max-width: 100%;
