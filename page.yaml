@@ -5,16 +5,30 @@ pages:
       - title: 소개
         source: docs/소개.md
         type: about
-      - title: 게임 작업물
+      - title: 기술 스택
+        nav: false
+        source: docs/기술.md
+        type: text
+      - title: 프로젝트
+        source: docs/대표.md
+        type: about
+      - title: 게임 프로젝트
+        nav: false
         source: docs/projects
         type: portfolio
         tag: 게임
-      - title: 기타 작업물
+        exclude_tag: 대표
+      - title: 기타 프로젝트
+        nav: false
         source: docs/projects
         type: portfolio
-        exclude_tag: 게임
-        nav: false
+        list: icons
+        exclude_tag: [게임, 대표]
+      - title: 활동
+        source: docs/활동.md
+        type: text
       - title: 교내 활동
+        nav: false
         type: timeline
         items:
           - { period: 2019, title: 제4회 컴퓨터공학과 소프트웨어 경진대회 우수상, description: 영남대학교 }
@@ -24,8 +38,12 @@ pages:
           - { period: 2024, title: 제2회 오픈소스 SW개발 경진대회 알고리즘 부문 최우수상, description: 영남대학교 }
           - { period: 2024, title: 제3회 오픈소스 SW개발 경진대회 알고리즘 부문 우수상, description: 영남대학교 }
       - title: 교외 활동
+        nav: false
         type: timeline
         items:
           - { period: 2022, title: 경북 게임인 해커톤 4등, description: "팀: IXXP" }
           - { period: 2024, title: 경북 게임인 게임잼 2등, description: "팀: 나폴리맛 피자" }
           - { period: 2024, title: 메타버스 아카데미 프로젝트 챌린지 우수상, description: 경북형 인재양성-취업연계 }
+      - title: 연락
+        source: docs/연락.md
+        type: text

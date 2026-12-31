@@ -6,6 +6,11 @@ marp: true
 theme: portfolio
 ---
 
+<!-- _class: play -->
+
+<div class="demo-fit" style="width: 302px"><iframe src="https://itch.io/embed-upload/15313913?color=333333" title="Super Pong Brothers 데모" loading="lazy" class="fluid" style="--ratio: 0.464" allowfullscreen></iframe></div>
+<div class="play-text">
+
 ## Super Pong Brothers
 
 벽돌깨기와 슈팅을 융합한 아케이드 게임
@@ -20,6 +25,8 @@ theme: portfolio
     - 게임 플레이 : 2022-01-24 ~ 2023-10-13
     - 랭킹 시스템: 2023-11-10 ~ 2024-03-09
     - 기타 리팩토링 및 유지보수: 2024-03-12 ~ 진행중
+
+</div>
 
 ---
 

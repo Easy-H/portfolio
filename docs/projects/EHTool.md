@@ -6,14 +6,15 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
-
 ## EHTool
 
 EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화하여 생산성을 높이기 위한 보조 도구입니다.
 언어 변경, UI 제어, 리소스 관리, 데이터 파싱 등 다양한 기능을 통합적으로 제공합니다.
 
-### 기본 유틸리티
+---
+
+## EHTool 기본 유틸리티
+
 - 인터페이스를 통한 리소스 자료에 대한 일관적인 접근 기능
     - IDictionaryConnector: 데이터 파싱 시스템
         - JsonDictionaryConnector: json으로 저장된 Dictionary 자료형 접근
@@ -65,8 +66,6 @@ EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화�
 
 ---
 
-<!-- _class: dense -->
-
 ## EHTool.UIKit: UI 관리 모듈
 - 싱글톤 패턴의 UIManager가 GUIWindow를 상속하는 프리팹의 생성, 우선순위에 따른 가시화 관리
 - 주요 UI 타입:
@@ -78,6 +77,8 @@ EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화�
     - 새 UI보다 기존 UI가 우선순위가 높은 경우 새 UI가 다음 UI로 대기
     - FullScreen UI를 닫으면 이전 UI 복원
     - PopUp은 FullScreen 위에 독립적으로 열리며 유사한 방식으로 관리됨
+
+---
 
 ### 정리
 - 게임 프로젝트 내 반복되는 구조를 재사용 가능한 모듈로 구성

@@ -6,7 +6,10 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
+<!-- _class: play -->
+
+<div class="demo-fit" style="width: 448px"><iframe src="https://itch.io/embed-upload/9246182" title="Student Survivor 데모" loading="lazy" class="fixed" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+<div class="play-text">
 
 ## Student Survivor
 
@@ -18,6 +21,10 @@ theme: portfolio
 - **기간**
     - 게임 플레이 : 2023-11-15 ~ 2023-11-22
     - 기타 리팩토링 및 유지보수: 2024-03-26 ~ 진행중
+
+</div>
+
+---
 
 ### 게임 소개
 

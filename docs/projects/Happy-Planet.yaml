@@ -1,9 +1,6 @@
-view: slide
-source:
-  - { src: '<iframe src="https://itch.io/embed-upload/18423370?color=333333" title="Happy Planet 데모" allowfullscreen></iframe>', layout: tall }
-  - { src: Happy-Planet.md, layout: tall }
+portrait: Happy-Planet-세로.md
 thumbnail: /img/portfolio/HappyPlanet.png
-summary: "Unity | Firebase&#10;시뮬레이션 게임&#10;상태: 완료&#10;수상: 경북 게임인 해커톤 2022 4등"
+summary: "Unity | Firebase | 시뮬레이션 게임 | 상태: 완료 | 수상: 경북 게임인 해커톤 2022 4등"
 social:
   - title: github
     info: Code

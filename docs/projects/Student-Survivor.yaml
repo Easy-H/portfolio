@@ -1,7 +1,4 @@
-view: slide
-source:
-  - { src: '<div class="demo-fit"><iframe class="fixed" src="https://itch.io/embed-upload/9246182" title="Student Survivor 데모" allow="autoplay; fullscreen" allowfullscreen></iframe></div>', layout: tall }
-  - { src: Student-Survivor.md, layout: tall }
+portrait: Student-Survivor-세로.md
 thumbnail: /img/portfolio/StudentSurvivor.jpg
 social:
   - title: github

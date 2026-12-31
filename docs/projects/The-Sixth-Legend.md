@@ -6,7 +6,11 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: dense -->
+<!-- _class: media -->
+
+<iframe src="https://itch.io/embed-upload/16453574" title="The Sixth Legend 데모" loading="lazy" allowfullscreen></iframe>
+
+---
 
 ## The Sixth Legend
 
@@ -22,6 +26,8 @@ theme: portfolio
     - 게임 플레이 : 2023-09-06 ~ 2023-12-07
     - 기타 리팩토링 및 유지보수: 2024-03-26 ~ 진행중
 
+---
+
 ### 게임 소개
 
 육각 타일 기반의 멀티플레이 턴제 RPG 게임입니다.
@@ -34,17 +40,35 @@ theme: portfolio
 
 ## 게임 화면
 
+<div class="cols">
+<div>
+
 ![wide 타이틀 화면](../../overview/image/the-sixth-legend/title.png)
 
+</div>
+<div>
+
 ![wide 주사위 화면](../../overview/image/the-sixth-legend/play-dice.png)
+
+</div>
+</div>
 
 ---
 
 ## 게임 화면
 
+<div class="cols">
+<div>
+
 ![wide 이동 화면](../../overview/image/the-sixth-legend/play-move.png)
 
+</div>
+<div>
+
 ![wide 공격 화면](../../overview/image/the-sixth-legend/play-attack.png)
+
+</div>
+</div>
 
 ---
 

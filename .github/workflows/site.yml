@@ -16,4 +16,4 @@ concurrency:
 
 jobs:
   site:
-    uses: chess-freak/underpromotion/.github/workflows/build.yml@bb519494ccd6d110fce6e2c95b1a29ded3ec8ae6 # view: slide가 있는 마지막 빌더. 두 벌 슬라이드로 옮기면 main으로 되돌린다
+    uses: chess-freak/underpromotion/.github/workflows/build.yml@main

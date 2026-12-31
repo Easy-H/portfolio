@@ -6,7 +6,11 @@ marp: true
 theme: portfolio
 ---
 
-<!-- _class: intro -->
+<!-- _class: media -->
+
+<iframe src="https://itch.io/embed-upload/13247229?color=333333" title="Arena Invader 데모" loading="lazy" allowfullscreen></iframe>
+
+---
 
 ## Arena Invader
 
@@ -18,6 +22,11 @@ theme: portfolio
     - Unity
     - Unity Netcode: 네트워크 기능 구현에 이용
     - EHTool: UI 관리, 언어 변경 기능에 이용
+
+---
+
+## 개발 환경과 성과
+
 - **플랫폼**
     - Windows
     - WebGL(멀티 플레이 불가능)
@@ -35,6 +44,11 @@ Arena Invader는 윷놀이의 기물 이동 방식과 AOS의 성장 요소를 �
 주사위를 굴려 나온 숫자만큼 기물을 움직이며 능력치를 획득, 전투합니다.
 
 가장 오랫동안 살아남은 사람이 승리합니다.
+
+---
+
+## 동기화와 개발 순서
+
 턴과 주사위 값은 RPC를 기반으로 동기화했으며, 주사위 결과는 시드값만 공유해 실제 물리 연산 결과를 맞추는 방식으로 구현했습니다.
 
 제한된 개발 기간에는 먼저 구현할 내용을 인터페이스로 추상화한 뒤, 우선순위가 높은 기능부터 실제로 구현했습니다.
@@ -46,17 +60,35 @@ Arena Invader는 윷놀이의 기물 이동 방식과 AOS의 성장 요소를 �
 
 ## 게임 화면
 
+<div class="cols">
+<div>
+
 ![wide 로비 화면](../../overview/image/arena-invader/lobby.png)
 
+</div>
+<div>
+
 ![wide 게임 진행 화면](../../overview/image/arena-invader/play.png)
+
+</div>
+</div>
 
 ---
 
 ## 게임 화면
 
+<div class="cols">
+<div>
+
 ![wide 주사위 화면](../../overview/image/arena-invader/dice.png)
 
+</div>
+<div>
+
 ![wide 전투 화면](../../overview/image/arena-invader/battle.png)
+
+</div>
+</div>
 
 ---
 

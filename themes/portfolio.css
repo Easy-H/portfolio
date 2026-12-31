@@ -1,5 +1,7 @@
 /* @theme portfolio */
-/* 프로젝트 글의 세로 슬라이드. 색은 사이트의 CSS 변수를 따른다 */
+/* @size banner 1280px 640px */
+/* @size banner-tall 720px 960px */
+/* 프로젝트 글의 세로 슬라이드. 색은 사이트의 밝은 / 어두운 모드를 따른다 */
 @import 'default';
 
 section {
@@ -8,19 +10,23 @@ section {
   justify-content: flex-start;
   padding: 56px;
   font-size: 28px;
-  background: var(--slide-bg, #fff);
-  color: var(--text-main, #222);
-  --fgColor-default: var(--text-main, #222);
-  --fgColor-accent: var(--accent-color, #0969da);
-  --bgColor-muted: var(--secondary-bg, #f6f8fa);
-  --bgColor-neutral-muted: var(--accent-soft, #818b981f);
-  --borderColor-default: var(--border-color, #d1d9e0);
+  font-family: Paperlogy, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --accent: light-dark(#2456a6, #6d9ff1);
+  --wash: color-mix(in srgb, var(--accent) 10%, transparent);
+  --heading: light-dark(#11233e, #fff);
+  background: light-dark(#f8fafd, #151d2c);
+  color: light-dark(#1d293d, #e4eaf5);
+  --fgColor-default: light-dark(#1d293d, #e4eaf5);
+  --fgColor-accent: var(--accent);
+  --bgColor-muted: var(--wash);
+  --bgColor-neutral-muted: var(--wash);
+  --borderColor-default: light-dark(#dbe3ee, #33415c);
 }
 section.intro { font-size: 27px; }
 section.dense { font-size: 25px; }
 
-h2 { margin: 0 0 24px; color: var(--text-main, #222); }
-h3 { margin: 28px 0 12px; color: var(--text-main, #222); }
+h2 { margin: 0 0 24px; color: var(--heading); }
+h3 { margin: 28px 0 12px; color: var(--heading); }
 
 img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
 section.dense img[alt~="diagram"] { max-height: 210px; }
@@ -30,3 +36,96 @@ img[alt~="wide"] { display: block; max-width: 100%; max-height: 430px; margin: 0
 img[alt~="half"] { display: block; max-width: 100%; max-height: 290px; margin: 0 auto 16px; border-radius: 12px; }
 img[alt~="shot"] { height: 430px; margin: 0 8px 16px; border-radius: 8px; }
 p:has(img[alt~="shot"]) { text-align: center; }
+
+/* 두 단 배치. 가로 장에서 쓴다 */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.cols h3 { margin-top: 0; }
+.cards > div { padding: 20px 24px; border-top: 2px solid var(--accent); border-radius: 0 0 8px 8px; background: var(--wash); }
+img[alt~="icon"] { box-sizing: border-box; width: 80px; margin-right: 8px; padding: 4px; border-radius: 10px; background: #fff; vertical-align: middle; }
+img[alt~="quad"] { max-width: 23%; max-height: 430px; margin: 0 8px; border-radius: 8px; object-fit: contain; }
+p:has(img[alt~="quad"]) { text-align: center; }
+.cols img[alt~="wide"] { width: 100%; }
+
+/* 데모와 영상만 있는 장 */
+section.media { display: flex; flex-direction: column; justify-content: center; padding: 24px; }
+section.media > p { margin: 0; }
+section.media video { display: block; width: 100%; max-height: 100%; }
+section.media iframe { display: block; flex: 1; width: 100%; border: 0; border-radius: 12px; }
+section.media img[alt~="wide"] { max-height: 600px; margin: auto; }
+
+/* 게임 데모를 장에 맞춘다. 21px는 itch.io 임베드 아래의 표시줄이다 */
+.demo-fit { container-type: size; position: relative; flex: 1; overflow: hidden; background: #000; }
+.demo-fit > iframe { position: absolute; top: 50%; left: 50%; translate: -50% -50%; }
+section.media .demo-fit > iframe.full, section.play .demo-fit > iframe.full { width: 100%; height: 100%; }
+/* 폭에 맞춰 늘어나는 게임: --ratio는 게임 화면의 가로 / 세로 */
+section.media .demo-fit > iframe.fluid, section.play .demo-fit > iframe.fluid {
+  width: min(100cqw, (100cqh - 21px) * var(--ratio));
+  height: calc(min(100cqw, (100cqh - 21px) * var(--ratio)) / var(--ratio) + 21px);
+}
+/* 크기가 고정된 게임(600×900): 통째로 줄인다. tan(atan2())는 길이의 비를 구한다 */
+section.media .demo-fit > iframe.fixed, section.play .demo-fit > iframe.fixed { width: 600px; height: 900px; scale: tan(atan2(min(100cqw, 100cqh * 2 / 3), 600px)); }
+
+/* 첫 화면의 대표 프로젝트 배너. 사이트의 밝은 / 어두운 모드를 따른다 */
+section.banner { display: flex; flex-direction: column; justify-content: center; --banner-bg: light-dark(#eef2fb, #101c31); background: var(--banner-bg); color: light-dark(#1c2740, #e4eaf5); font-size: 30px; --accent: light-dark(#0b7a54, #76d3ad); --fgColor-default: light-dark(#1c2740, #e4eaf5); }
+section.banner.bottomless { --accent: light-dark(#b4500e, #ffab75); }
+section.banner.renderer { --accent: light-dark(#6a45d1, #b8aaff); }
+section.banner h2 { margin: 0 0 16px; color: light-dark(#101c31, #fff); font-size: 62px; font-weight: 800; }
+section.banner p { margin: 0 0 18px; word-break: keep-all; }
+section.banner strong { color: var(--accent); font-size: 0.85em; }
+section.banner a { display: inline-block; margin: 0 8px 8px 0; padding: 8px 18px; border: 2px solid var(--accent); border-radius: 999px; background: var(--accent); color: light-dark(#fff, #101c31); font-weight: 700; text-decoration: none; }
+/* 첫 버튼(자세히 보기) 다음의 외부 링크는 테두리만 두른다 */
+section.banner a + a { background: transparent; color: var(--accent); }
+/* 세로 배너는 그림이 좌우를 꽉 채우고 글만 안쪽에 놓는다 */
+section.banner.tall { justify-content: flex-start; padding: 0; }
+section.banner.tall > * { margin-right: 48px; margin-left: 48px; }
+section.banner.tall > p:has(img) { display: flex; margin: 0 0 32px; }
+/* 그림은 한 장만 놓고, 높이를 맞춘 뒤 넘치는 부분을 자른다 */
+section.banner.tall img[alt~="shot"] { width: 100%; height: 520px; max-height: none; margin: 0; border-radius: 0; object-fit: cover; }
+/* 세로 배너의 Happy Planet은 두 장을 나란히 놓고 약간 비스듬한 배경색 선으로 나눈다 */
+section.banner.tall.happy > p:has(img) { background: var(--banner-bg); }
+section.banner.tall.happy img[alt~="shot"] { flex: 1; min-width: 0; }
+section.banner.tall.happy img[alt~="shot"]:first-child { clip-path: polygon(0 0, 100% 0, calc(100% - 32px) 100%, 0 100%); }
+section.banner.tall.happy img[alt~="shot"] + img[alt~="shot"] { margin-left: -16px; clip-path: polygon(32px 0, 100% 0, 100% 100%, 0 100%); }
+
+/* 그림의 경계를 사선으로 자른다. 가로 배너에서 글과 맞닿은 왼쪽이다 */
+section.banner[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] {
+  clip-path: polygon(90px 0, 100% 0, 100% 100%, 0 100%);
+}
+/* 세로 배너의 글은 그림 아래 남은 자리의 가운데에 놓는다 */
+section.banner.tall > p:has(img) { line-height: 0; margin-bottom: auto; }
+section.banner.tall > p:has(a) { margin-bottom: auto !important; }
+
+/* 세로형 게임의 가로 장: 왼쪽에 데모, 오른쪽에 설명. 데모 폭은 글의 style로 정한다 */
+section.play { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 48px; padding: 24px; font-size: 26px; }
+section.play .demo-fit { flex: none; height: 672px; border-radius: 12px; }
+section.play .play-text { flex: 1; min-width: 0; padding-right: 24px; }
+
+/* 스크린샷이 두 장인 배너(Happy Planet / Bottomless)는 만화 칸처럼 배경색 선으로 나눈다 */
+/* 가로 배너: Happy Planet은 왼쪽의 큰 칸과 오른쪽의 위아래 두 칸, Bottomless는 위아래 두 칸으로 나눈다 */
+/* 왼쪽 큰 칸의 절반 너비로 두 칸을 쌓고 사선으로 나눈다. 칸을 그림(세로 385 x 612)보다 넓게 잡고
+   남는 자리를 게임 바탕색으로 채워, 사선이 그 여백만 지나가고 화면은 잘리지 않게 한다 */
+section.banner.happy[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] { display: grid; grid-template-columns: 467px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; clip-path: none; }
+section.banner.happy[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure { background-size: auto 100% !important; background-color: #6db8d6; }
+section.banner.happy[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure:first-child { grid-area: 1 / 1 / 3 / 2; clip-path: polygon(32px 0, 100% 0, calc(100% - 32px) 100%, 0 100%); }
+section.banner.happy[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure:nth-child(2) { grid-area: 1 / 2; margin-left: -20px; background-position: calc(50% + 16px) center; clip-path: polygon(32px 0, 100% 0, 100% 100%, 16px 100%); }
+section.banner.happy[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure:nth-child(3) { grid-area: 2 / 2; margin-left: -20px; background-position: calc(50% + 8px) center; clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%); }
+section.banner.happy:not(.tall) { padding-right: 24px; }
+section.banner.happy:not(.tall) h2 { font-size: 56px; white-space: nowrap; }
+/* 버튼 셋이 좁은 글 자리에 한 줄로 들어가게 줄인다 */
+section.banner.happy:not(.tall) a { margin-right: 4px; padding: 7px 13px; font-size: 0.86em; }
+section.banner.happy[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container],
+section.banner.bottomless[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] { color-scheme: inherit; background: var(--banner-bg); }
+section.banner.bottomless[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 48px), 0 100%); }
+section.banner.bottomless[data-marpit-advanced-background="background"] > div[data-marpit-advanced-background-container] > figure + figure { margin-top: -32px; clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%); }
+
+/* 자세히 보기의 공용 모양: overview 슬라이드를 따르고 어두운 색만 더한다. 배너는 따로 정한다 */
+section:not(.banner) { word-break: keep-all; }
+section:not(.banner) h2 { font-size: 41px; line-height: 1.15; letter-spacing: -0.035em; }
+section:not(.banner) li::marker { color: var(--accent); }
+section:not(.banner) a { color: var(--accent); text-underline-offset: 4px; }
+section:not(.banner) code { background: var(--wash); color: var(--heading); }
+section:not(.banner) table { background: light-dark(#fff, #1a2437); }
+section:not(.banner) table tr { background: transparent; }
+section:not(.banner) table tr:nth-child(2n) { background: light-dark(#f4f7fc, #1f2a40); }
+section:not(.banner) table th { background: var(--wash); color: var(--heading); text-align: left; }
+section:not(.banner) blockquote { padding: 7px 14px; border-left: 4px solid var(--accent); background: var(--wash); color: inherit; }

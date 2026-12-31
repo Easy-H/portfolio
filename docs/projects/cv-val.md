@@ -6,6 +6,12 @@ marp: true
 theme: portfolio
 ---
 
+<!-- _class: media -->
+
+<iframe src="https://underhand-lab.github.io/cv-val" title="cv-val 앱" loading="lazy" allowfullscreen></iframe>
+
+---
+
 ## 프로젝트 개요
 
 일반적인 카메라에서 얻은 동영상에서, 정확하지는 않더라도 얻기 힘든 다양한 야구 정보를 얻는 것을 목표로 하는 웹 애플리케이션 개발 프로젝트입니다.
@@ -47,6 +53,8 @@ MediaPipe와 YOLO는 모델을 선택할 수 있게 하여, 사용자가 기기 
 - 시각화된 정보를 동영상(mp4)로 저장합니다.
 
 ---
+
+<!-- _class: dense -->
 
 ## 리팩토링: 모듈화
 - 개선 전: 기존에는 동영상 이미지 추출과 자세 인식, 객체 인식과 인식 내용 기반의 정보 추출이 통합

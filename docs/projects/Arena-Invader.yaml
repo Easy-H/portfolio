@@ -1,9 +1,6 @@
-view: slide
-source:
-  - { src: '<iframe src="https://itch.io/embed-upload/13247229?color=333333" title="Arena Invader 데모" allowfullscreen></iframe>', layout: wide }
-  - { src: Arena-Invader.md, layout: tall }
+portrait: Arena-Invader-세로.md
 thumbnail: /img/portfolio/AI.png
-summary: "Unity&#10;보드 게임&#10;상태: 완료&#10;수상: 경북 게임잼 2024 2등"
+summary: "Unity | 보드 게임 | 수상: 경북 게임잼 2024 2등 | 상태: 완료"
 social:
   - title: github
     info: Code

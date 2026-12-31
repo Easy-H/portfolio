@@ -1,9 +1,6 @@
-view: slide
-source:
-  - { src: '<iframe src="https://underhand-lab.github.io/sit-val/" title="sit-val 앱" allowfullscreen></iframe>', layout: tall }
-  - { src: sit-val.md, layout: tall }
+portrait: sit-val-세로.md
 thumbnail: /img/portfolio/sit-val.png
-summary: "야구 기대득점 시뮬레이션&#10;상태: 진행중"
+summary: "야구 기대득점 시뮬레이션 | 상태: 진행중"
 social:
   - title: github
     info: Code

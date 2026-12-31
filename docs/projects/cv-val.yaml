@@ -1,9 +1,6 @@
-view: slide
-source:
-  - { src: '<iframe src="https://underhand-lab.github.io/cv-val" title="cv-val 앱" allowfullscreen></iframe>', layout: tall }
-  - { src: cv-val.md, layout: tall }
+portrait: cv-val-세로.md
 thumbnail: /img/portfolio/cv-val.png
-summary: "인체구조 시각화&#10;상태: 진행중"
+summary: "인체구조 시각화 | 상태: 진행중"
 social:
   - title: github
     info: Code

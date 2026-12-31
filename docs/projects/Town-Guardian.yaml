@@ -1,8 +1,6 @@
-view: slide
-source:
-  - { src: Town-Guardian.md, layout: tall }
+portrait: Town-Guardian-세로.md
 thumbnail: /img/portfolio/TownGuardian.png
-summary: "Unity&#10;TPS, 로그라이크&#10;수상 이후 일부 참여"
+summary: "Unity | TPS, 로그라이크 | 수상 이후 일부 참여"
 social:
   - title: github
     info: Code

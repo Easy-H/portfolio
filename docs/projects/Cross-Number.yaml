@@ -1,9 +1,6 @@
-view: slide
-source:
-  - { src: '<div class="demo-fit"><iframe class="fluid" style="--ratio: 0.666" src="https://itch.io/embed-upload/16444340?color=333333" title="Cross Number 데모" allowfullscreen></iframe></div>', layout: tall }
-  - { src: Cross-Number.md, layout: tall }
+portrait: Cross-Number-세로.md
 thumbnail: /img/portfolio/CrossNumber.png
-summary: "Unity | Firebase&#10;퍼즐&#10;상태: 완료"
+summary: "Unity | Firebase | 퍼즐 | 상태: 완료"
 social:
   - title: github
     info: Code

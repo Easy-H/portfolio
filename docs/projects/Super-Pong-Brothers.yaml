@@ -1,9 +1,6 @@
-view: slide
-source:
-  - { src: '<div class="demo-fit"><iframe class="fluid" style="--ratio: 0.464" src="https://itch.io/embed-upload/15313913?color=333333" title="Super Pong Brothers 데모" allowfullscreen></iframe></div>', layout: tall }
-  - { src: Super-Pong-Brothers.md, layout: tall }
+portrait: Super-Pong-Brothers-세로.md
 thumbnail: /img/portfolio/SuperPongBros.png
-summary: "Unity | Firebase&#10;벽돌깨기, 슈팅&#10;상태: 완료"
+summary: "Unity | Firebase | 벽돌깨기, 슈팅 | 상태: 완료"
 social:
   - title: github
     info: Code

@@ -6,6 +6,11 @@ marp: true
 theme: portfolio
 ---
 
+<!-- _class: play -->
+
+<div class="demo-fit" style="width: 434px"><iframe src="https://itch.io/embed-upload/16444340?color=333333" title="Cross Number 데모" loading="lazy" class="fluid" style="--ratio: 0.666" allowfullscreen></iframe></div>
+<div class="play-text">
+
 ## Cross Number
 
 숫자와 연산 기호를 조작해 올바른 수식을 만드는 퍼즐 게임
@@ -20,6 +25,8 @@ theme: portfolio
     - 게임 플레이 : 2022-01-24 ~ 2023-11-22
     - 맵 제작 시스템: 2023-03-18 ~ 2023-07-05
     - 기타 리팩토링 및 유지보수: 2023-11-16 ~ 진행중
+
+</div>
 
 ---
 
@@ -75,12 +82,20 @@ theme: portfolio
 
 ---
 
+<!-- _class: dense -->
+
 ## Firebase Firestore 구조
+
+<div class="cols">
+<div>
 
 ### 퍼즐 정보
 - **MapId**와 **MapData**로 컬렉션을 나누어 정규화된 구조로 저장
 - **MapId**: 레벨을 식별하는 외부용 정보
 - **MapData**: 실제 퍼즐 구성 데이터
+
+</div>
+<div>
 
 ### 유저 시스템(예정)
 - 추후 Firebase Authentication을 도입하여 구현
@@ -94,6 +109,9 @@ theme: portfolio
 - 실질적 사용자 제작 콘텐츠(UGC)를 구성하고 검증하는 시스템 설계 경험
 - Firebase Firestore의 컬렉션/문서 기반 데이터 구조를 분리 설계하여 확장성 확보
 - 익명 사용 환경에서의 데이터 식별 및 공유 흐름 설계
+
+</div>
+</div>
 
 ---
 

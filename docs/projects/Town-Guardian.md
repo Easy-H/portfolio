@@ -8,7 +8,7 @@ theme: portfolio
 
 ## Town Guardian
 
-![wide Town Guardian](/img/portfolio/TownGuardian.png)
+![half Town Guardian](/img/portfolio/TownGuardian.png)
 
 - **장르: TPS, 로그라이크**
 - **사용 도구: Unity**
