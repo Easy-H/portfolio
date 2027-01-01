@@ -1,5 +1,5 @@
-portrait: Arena-Invader-세로.md
-thumbnail: /img/portfolio/AI.png
+banner: ../../img/projects/arena-invader/banner.png
+thumbnail: /img/projects/arena-invader/AI.png
 summary: "Unity | 보드 게임 | 수상: 경북 게임잼 2024 2등 | 상태: 완료"
 social:
   - title: github

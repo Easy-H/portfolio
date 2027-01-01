@@ -107,9 +107,9 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 | 대표 프로젝트 | 사용 기술 | 핵심 기여 |
 | --- | --- | --- |
-| Happy Planet | Unity / C# / Firebase | 이벤트 로그 기반 시간 역행 / 재실행 |
-| Bottomless | Unreal Engine 5.3 | 전투 / 무기의 책임 분리 |
-| EHRenderer | C++ / DirectX 11 | 상수 버퍼 바인딩 / 머티리얼 관리 |
+| [Happy Planet](#2) | Unity / C# / Firebase | 이벤트 로그 기반 시간 역행 / 재실행 |
+| [Bottomless](#6) | Unreal Engine 5.3 | 전투 / 무기의 책임 분리 |
+| [EHRenderer](#9) | C++ / DirectX 11 | 상수 버퍼 바인딩 / 머티리얼 관리 |
 
 ---
 
@@ -125,11 +125,11 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 - GitHub: [https://github.com/Team-Prepper/Happy-Planet](https://github.com/Team-Prepper/Happy-Planet)
 - 플레이: [https://easy-h.itch.io/Happy-Planet](https://easy-h.itch.io/Happy-Planet)
 
-![h:184 title 스크린샷](./image/happy-planet/title.png) ![h:184 play 스크린샷](./image/happy-planet/play.png) ![h:184 store 스크린샷](./image/happy-planet/store.png) ![h:184 other-planet 스크린샷](./image/happy-planet/other-planet.png)
+![h:184 title 스크린샷](../img/projects/happy-planet/title.png) ![h:184 play 스크린샷](../img/projects/happy-planet/play.png) ![h:184 store 스크린샷](../img/projects/happy-planet/store.png) ![h:184 other-planet 스크린샷](../img/projects/happy-planet/other-planet.png)
 
 ### 1-1. 행성 소유자에 따른 조작과 데이터 접근 제어
 
-![h:150 흐름도 1](./image/marp/happy-planet-access-control.svg)
+![h:150 흐름도 1](../img/projects/happy-planet/diagrams/happy-planet-access-control.svg)
 
 사용자는 독립된 유닛 / 자원 / 상태를 가진 행성을 여러 개 보유하고 다른 사용자의 행성을 방문할 수 있습니다. 방문 기능을 제공하면서 다른 사용자의 행성 상태를 변경하지 못하도록 조작과 데이터 접근을 함께 구분했습니다.
 
@@ -143,7 +143,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 1-2. WebGL 선택과 플랫폼별 데이터 접근 통합
 
-![h:192 흐름도 2](./image/marp/happy-planet-platform-data-access.svg)
+![h:192 흐름도 2](../img/projects/happy-planet/diagrams/happy-planet-platform-data-access.svg)
 
 모바일에서 플레이하기 적합한 게임을 개발하며 실제 스마트폰에서 조작과 게임 경험을 확인하고, 다른 사람에게도 피드백을 받고자 했습니다. 당시 개발 환경은 Windows PC와 iPhone이었고, Mac이 없어 iOS 빌드 환경을 마련하기 어려웠습니다. 이에 스마트폰 브라우저에서 실행할 수 있는 WebGL을 선택했습니다. itch.io를 통해 설치 없이 링크로 게임을 공유할 수 있다는 점도 선택에 영향을 주었습니다.
 
@@ -171,13 +171,17 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 #### 유닛 변경 이벤트의 취소 / 재실행 흐름
 
-![h:94 흐름도 3](./image/marp/happy-planet-event-rewind.svg)
+![h:154 유닛 변경 이벤트의 취소와 재실행](../img/projects/happy-planet/diagrams/happy-planet-event-rewind.svg)
 
 유닛 생성 / 레벨 업 / 삭제를 발생 시각과 함께 로그로 기록했습니다. 현재 게임 시간이 이벤트 발생 시각보다 과거로 이동하면 취소하고, 다시 해당 시각을 지나면 재실행합니다. 역행 후 새 이벤트가 발생하면 로그 커서 위치에 새 기록을 쓰고 유효 범위를 갱신해 기존 미래 이벤트가 재실행되지 않도록 했습니다.
 
-#### 시간 정보에 따른 반복 재화 생산 / 회수 흐름
+---
 
-![h:88 흐름도 4](./image/marp/happy-planet-resource-production.svg)
+<!-- _class: rewind-detail -->
+
+### 1-4. 게임 시간에 따른 반복 재화 생산 / 회수
+
+![h:150 반복 재화의 생산과 회수](../img/projects/happy-planet/diagrams/happy-planet-resource-production.svg)
 
 반복적인 재화 획득은 이벤트 로그에서 제외했습니다. 유닛의 생성 시각, 마지막 획득 시각, 생산 주기와 수명으로 현재 게임 시간에 맞는 생산분을 계산하고, 시간의 진행 / 역행에 따라 재화를 획득하거나 회수하도록 했습니다.
 
@@ -185,7 +189,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 게임 시간과 생산 시점을 비교해 다음 세 가지 경우를 처리했습니다.
 
-| ![h:29 역행 처리 아이콘](./image/reward-processing/reverse.svg) | ![h:29 정방향 처리 아이콘](./image/reward-processing/forward.svg) | ![h:29 수명 처리 아이콘](./image/reward-processing/lifetime.svg) |
+| ![h:29 역행 처리 아이콘](../img/projects/happy-planet/reward-processing/reverse.svg) | ![h:29 정방향 처리 아이콘](../img/projects/happy-planet/reward-processing/forward.svg) | ![h:29 수명 처리 아이콘](../img/projects/happy-planet/reward-processing/lifetime.svg) |
 | --- | --- | --- |
 | **역행 처리** | **정방향 처리** | **수명 처리** |
 | 현재 게임 시간이 마지막 재화 획득 시각보다 과거가 되면 해당 획득을 취소합니다. | 현재 게임 시간이 다음 생산 시점에 도달하면 재화를 획득하도록 했습니다. | 수명 만료 시각까지 생산하고, 이후에는 사망 상태의 생산량을 적용합니다. |
@@ -210,19 +214,19 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 - **수상:** 2024년 경북형 인재양성-취업연계 메타버스 아카데미 프로젝트 챌린지 우수상
 - GitHub: [https://github.com/Team-Prepper/BottomLess/tree/Refactoring](https://github.com/Team-Prepper/BottomLess/tree/Refactoring)
 
-![h:148 move 스크린샷](./image/bottomless/move.png) ![h:148 car 스크린샷](./image/bottomless/car.png)
+![h:148 move 스크린샷](../img/projects/bottomless/move.png) ![h:148 car 스크린샷](../img/projects/bottomless/car.png)
 
 ### 2-1. 공통 전투 코드와 네트워크 처리의 단계적 분리
 
 #### 후속 리팩토링 전 — 공통 전투 코드 재사용
 
-![h:105 적과 플레이어가 공통 전투와 RPC 및 복제를 함께 사용하는 구조](./image/marp/bottomless-combat-before.svg)
+![h:105 적과 플레이어가 공통 전투와 RPC 및 복제를 함께 사용하는 구조](../img/projects/bottomless/diagrams/bottomless-combat-before.svg)
 
 초기 개선에서는 `UBaseCombatComponent`를 추가해 장착 / 발사 / 재장전 / 조준 등의 공통 기능을 모았습니다. 이어서 적 캐릭터의 공격을 기본 전투 컴포넌트로 연결했습니다. 이 단계에서는 RPC / 복제를 포함한 전투 코드를 적과 플레이어가 함께 사용하도록 정리했습니다.
 
 #### 후속 리팩토링 후 — 기본 전투와 네트워크 책임 분리
 
-![h:105 기본 전투 컴포넌트를 상속한 네트워크 컴포넌트 구조](./image/marp/bottomless-combat-after.svg)
+![h:105 기본 전투 컴포넌트를 상속한 네트워크 컴포넌트 구조](../img/projects/bottomless/diagrams/bottomless-combat-after.svg)
 
 후속 리팩토링에서는 공통 전투 구현을 `UBCombatComponent`로 옮기고, 이를 상속한 `UUnrealCombatComponent`에 서버 RPC / 멀티캐스트 / 복제 처리를 모았습니다. 이를 통해 기본 전투와 네트워크 동기화의 변경 지점을 나눴습니다.
 
@@ -236,7 +240,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 #### 리팩토링 후 호출 흐름
 
-![h:164 AWeapon이 Targeting에서 목표 좌표 배열을 받아 Attacking에 전달하는 흐름](./image/marp/bottomless-weapon-targeting-attacking.svg)
+![h:164 AWeapon이 Targeting에서 목표 좌표 배열을 받아 Attacking에 전달하는 흐름](../img/projects/bottomless/diagrams/bottomless-weapon-targeting-attacking.svg)
 
 `AWeapon`은 `Targeting->GetTarget()`에서 목표 좌표 배열을 받아 `Attacking->Fire()`에 전달합니다. 좌표 계산과 히트스캔 / 투사체 공격 구성 요소를 추가해 기존 코드에 연결했습니다.
 
@@ -252,7 +256,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 #### 표시 / 생성 정보와 효과 분리
 
-![h:146 FItemData에서 표시 / 생성 메타데이터와 효과 문자열을 분리하고 효과 객체를 실행하는 흐름](./image/marp/bottomless-item-data-effect-document.svg)
+![h:146 FItemData에서 표시 / 생성 메타데이터와 효과 문자열을 분리하고 효과 객체를 실행하는 흐름](../img/projects/bottomless/diagrams/bottomless-item-data-effect-document.svg)
 
 아이템과 표시 / 생성 메타데이터를 분리했습니다. 현재 `FItemData`는 아이템 코드 / 효과 / 메타데이터를 연결하고, `FItemMeta`는 이름 / 아이콘 / 생성 클래스 정보를 보관합니다. `ItemManager`는 표시 정보 조회와 아이템 액터 생성의 진입점을 제공합니다.
 
@@ -262,7 +266,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 #### 제작 조회 방식의 변경
 
-![h:144 제작 조회 방식 비교. 초기에는 재료 코드로 결과를 조회하고, 변경 후에는 결과 코드로 재료와 필요 개수를 조회합니다.](./image/marp/bottomless-crafting-lookup.svg)
+![h:144 제작 조회 방식 비교. 초기에는 재료 코드로 결과를 조회하고, 변경 후에는 결과 코드로 재료와 필요 개수를 조회합니다.](../img/projects/bottomless/diagrams/bottomless-crafting-lookup.svg)
 
 초기에는 두 재료 코드를 일정한 순서로 연결해, 입력 순서가 달라도 같은 키로 결과 아이템을 조회하도록 구현했습니다. 이후에는 결과 아이템 코드를 키로 재료와 필요 개수를 조회하도록 변경했습니다. 인벤토리는 아이템 코드를 키, 보유 개수를 값으로 관리했습니다.
 
@@ -278,7 +282,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 - **직접 설계한 부분:** 튜토리얼과 달리 Shader Reflection으로 상수 버퍼 크기와 바인딩 슬롯을 조회하는 구조
 - GitHub: [https://github.com/easy-h/EHRenderer](https://github.com/easy-h/EHRenderer)
 
-![h:118 texture 스크린샷](./image/ehrenderer/texture.png) ![h:118 lightmap 스크린샷](./image/ehrenderer/lightmap.png)
+![h:118 texture 스크린샷](../img/projects/ehrenderer/texture.png) ![h:118 lightmap 스크린샷](../img/projects/ehrenderer/lightmap.png)
 
 ### 3-1. Shader Reflection 기반 상수 버퍼 크기와 슬롯 조회
 
@@ -288,7 +292,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 #### 구현
 
-![h:150 흐름도 9](./image/marp/ehrenderer-shader-reflection.svg)
+![h:150 흐름도 9](../img/projects/ehrenderer/diagrams/ehrenderer-shader-reflection.svg)
 
 - VS / PS 바이트코드에 `D3DReflect()`를 호출하고, `bufferDesc.Size`로 상수 버퍼 전체 크기를 읽었습니다.
 - `bindDesc.BindPoint`로 바인딩 슬롯을 저장하고, `VSSetConstantBuffers()`와 `PSSetConstantBuffers()`로 각 단계에 연결했습니다.
@@ -302,7 +306,7 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 ### 3-2. 머티리얼별 CPU 데이터와 상수 버퍼 초기화
 
-![h:150 흐름도 10](./image/marp/ehrenderer-material-data.svg)
+![h:150 흐름도 10](../img/projects/ehrenderer/diagrams/ehrenderer-material-data.svg)
 
 `Material::Initialize()`에서 JSON의 쉐이더 이름으로 공유 객체를 조회하고, 머티리얼별 `_slotInfor`에 CPU 속성 데이터를 보관했습니다. `Material::Render()`는 각 객체를 그리기 직전에 자신의 값을 `SetSlot()`으로 업로드합니다. 상수 버퍼 갱신에는 `D3D11_MAP_WRITE_DISCARD`를 사용했습니다.
 
@@ -314,11 +318,11 @@ Unity Firebase SDK가 WebGL 빌드에서 동작하지 않는 문제를 해결하
 
 - 속성이 지정된 CPU 버퍼는 값 초기화한 뒤 데이터를 복사해, 기록하지 않은 영역이 0으로 유지되도록 했습니다.
 
-  ![h:72 흐름도 11](./image/marp/ehrenderer-json-buffer.svg)
+  ![h:72 흐름도 11](../img/projects/ehrenderer/diagrams/ehrenderer-json-buffer.svg)
 
 - 생략한 일반 속성 버퍼는 `Material::Render()`에서 `ResetSlot()`을 호출해 0으로 초기화합니다. 전략이 담당하는 슬롯과 행렬 버퍼 슬롯은 이 초기화 대상에서 제외됩니다.
 
-  ![h:72 흐름도 12](./image/marp/ehrenderer-buffer-reset.svg)
+  ![h:72 흐름도 12](../img/projects/ehrenderer/diagrams/ehrenderer-buffer-reset.svg)
 
 - `mat-fade.json`의 `fadeAmount`가 `0.5`이면 쉐이더에서 샘플 색상에 `0.5`를 곱하도록 구성했습니다.
 

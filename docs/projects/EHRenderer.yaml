@@ -1,5 +1,5 @@
-portrait: EHRenderer-세로.md
-thumbnail: /img/portfolio/EHRenderer.png
+banner: ../../img/projects/ehrenderer/banner.png
+thumbnail: /img/projects/ehrenderer/EHRenderer.png
 summary: "C++ / DirectX 11 | 쉐이더 리플렉션 기반 렌더링 엔진 | 상태: 개발 중"
 social:
   - title: github

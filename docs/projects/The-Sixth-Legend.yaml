@@ -1,5 +1,5 @@
-portrait: The-Sixth-Legend-세로.md
-thumbnail: /img/portfolio/the-sixth-legend.png
+banner: ../../img/projects/the-sixth-legend/banner.png
+thumbnail: /img/projects/the-sixth-legend/the-sixth-legend.png
 summary: "Unity | Photon | 턴제 RPG | 상태: 완료"
 social:
   - title: github

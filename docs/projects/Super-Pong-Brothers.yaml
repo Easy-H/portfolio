@@ -1,5 +1,5 @@
-portrait: Super-Pong-Brothers-세로.md
-thumbnail: /img/portfolio/SuperPongBros.png
+banner: ../../img/projects/super-pong-bros/banner.png
+thumbnail: /img/projects/super-pong-bros/SuperPongBros.png
 summary: "Unity | Firebase | 벽돌깨기, 슈팅 | 상태: 완료"
 social:
   - title: github

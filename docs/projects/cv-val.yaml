@@ -1,5 +1,5 @@
-portrait: cv-val-세로.md
-thumbnail: /img/portfolio/cv-val.png
+banner: ../../img/projects/cv-val/banner.png
+thumbnail: /img/projects/cv-val/cv-val.png
 summary: "인체구조 시각화 | 상태: 진행중"
 social:
   - title: github

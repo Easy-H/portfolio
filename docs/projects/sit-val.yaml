@@ -1,5 +1,5 @@
-portrait: sit-val-세로.md
-thumbnail: /img/portfolio/sit-val.png
+banner: ../../img/projects/sit-val/banner.png
+thumbnail: /img/projects/sit-val/sit-val.png
 summary: "야구 기대득점 시뮬레이션 | 상태: 진행중"
 social:
   - title: github

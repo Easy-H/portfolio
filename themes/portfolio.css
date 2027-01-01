@@ -26,7 +26,7 @@ section {
 section.intro { font-size: 27px; }
 section.dense { font-size: 25px; }
 
-h2 { margin: 0 0 24px; color: var(--heading); }
+h1, h2 { margin: 0 0 24px; color: var(--heading); }
 h3 { margin: 28px 0 12px; color: var(--heading); }
 
 img[alt~="diagram"] { display: block; box-sizing: border-box; width: 100%; height: auto; max-height: 360px; object-fit: contain; margin: 0 auto 20px; padding: 12px; border-radius: 12px; background: #fff; }
@@ -121,7 +121,7 @@ section.banner.bottomless[data-marpit-advanced-background="background"] > div[da
 
 /* 자세히 보기의 공용 모양: overview 슬라이드를 따르고 어두운 색만 더한다. 배너는 따로 정한다 */
 section:not(.banner) { word-break: keep-all; }
-section:not(.banner) h2 { font-size: 41px; line-height: 1.15; letter-spacing: -0.035em; }
+section:not(.banner) :is(h1, h2) { font-size: 41px; line-height: 1.15; letter-spacing: -0.035em; }
 section:not(.banner) li::marker { color: var(--accent); }
 section:not(.banner) a { color: var(--accent); text-underline-offset: 4px; }
 section:not(.banner) code { background: var(--wash); color: var(--heading); }
@@ -130,3 +130,18 @@ section:not(.banner) table tr { background: transparent; }
 section:not(.banner) table tr:nth-child(2n) { background: light-dark(#f4f7fc, #1f2a40); }
 section:not(.banner) table th { background: var(--wash); color: var(--heading); text-align: left; }
 section:not(.banner) blockquote { padding: 7px 14px; border-left: 4px solid var(--accent); background: var(--wash); color: inherit; }
+
+/* 세로 표지: 영상이나 화면 하나로는 남는 자리를 스크린샷으로 채운다 */
+section.media.cover { gap: 16px; }
+section.media.cover > p:has(img) { flex: 1; min-height: 0; }
+section.media.cover img[alt~="fill"] { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* 세로 배너는 제목과 주요 링크를 먼저 배치한다. */
+section.banner.tall { padding-top: 42px; }
+section.banner.tall > h2 { order: -4; }
+section.banner.tall > h2 + p { order: -3; }
+section.banner.tall > p:has(> strong) { order: -2; }
+section.banner.tall > p:has(> a) { order: -1; margin-bottom: 20px !important; }
+section.banner.tall > p:has(> img) { flex: 1; min-height: 0; margin: 0; }
+section.banner.tall img[alt~="shot"] { height: 100%; object-fit: contain; }
+section.banner.tall.happy img[alt~="shot"]:only-child { clip-path: none; }

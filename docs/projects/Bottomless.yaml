@@ -1,5 +1,5 @@
-portrait: Bottomless-세로.md
-thumbnail: /img/portfolio/Bottomless.png
+banner: ../../img/projects/bottomless/banner.png
+thumbnail: /img/projects/bottomless/Bottomless.png
 summary: "Unreal | 생존 게임 | 상태: 완료 | 수상: 경북형 인재양성-취업연계 메타버스 아카데미 프로젝트 챌린지 우수상"
 social:
   - title: github

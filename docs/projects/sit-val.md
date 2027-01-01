@@ -1,18 +1,26 @@
 ---
 title: sit-val
+header: sit-val
 date: 2026-01-01
 tags: [개인 프로젝트, 도구]
 marp: true
-theme: portfolio
+theme: overview
+size: 16:9
+paginate: true
 ---
 
-<!-- _class: media -->
+<!-- _class: project intro wide lead -->
+<!-- _paginate: false -->
 
-<iframe src="https://underhand-lab.github.io/sit-val/" title="sit-val 앱" loading="lazy" allowfullscreen></iframe>
+<div class="cols">
+<div>
 
----
+<div class="demo-fit wide"><iframe data-poster="../../img/projects/sit-val/banner.png" src="https://underhand-lab.github.io/sit-val/" title="sit-val 앱" loading="lazy" allowfullscreen></iframe></div>
 
-## 프로젝트 개요
+</div>
+<div>
+
+# sit-val
 
 야구 경기에서 발생하는 타격 결과를 주자, 아웃, 득점 상태를 포함한 상황으로 해석하고, 각 결과가 만들어내는 기대 득점 변화를 정량화하는 모델을 개발하는 프로젝트입니다. 해당 모델을 이용한 다양한 도구를 웹 애플리케이션으로 제공합니다.
 
@@ -20,9 +28,12 @@ theme: portfolio
 
 실제 데이터는 사용자가 직접 입력하거나 임의로 생성한 값을 사용하며, 모델은 야구의 모든 상황을 완전히 반영하지는 못합니다. 특히 주자 개별 능력은 반영하지 않고 평균 주자 능력을 기준으로 계산합니다.
 
+</div>
+</div>
+
 ---
 
-## 기능
+## 리그와 타선별 기대 득점 / 득점 확률
 
 <div class="cols">
 <div>
@@ -48,26 +59,33 @@ theme: portfolio
 
 ---
 
-## 기여
+## 기대 득점 계산에 쓰이는 상태 전이 모델
+
+<div class="cols">
+<div>
 
 ### 마르코프 엔진 데이터 정규화
 - 모델 인터페이스 설계를 통한 재사용성 및 유지보수성 확보
-	- v1: 간단한 상황 전이 모델링
-	- v2: 타구 유형과 주자 상태별 다른 결과 전이 시나리오 추가 모델링
-	- v3: 도루, 폭투 시나리오 추가 모델링
+    - v1: 간단한 상황 전이 모델링
+    - v2: 타구 유형과 주자 상태별 다른 결과 전이 시나리오 추가 모델링
+    - v3: 도루, 폭투 시나리오 추가 모델링
 - 주자 상황, 능력 및 타격 결과에 따른 주자 이동, 득점 발생 모델 설계 및 구현
 - 연쇄 이벤트(도루, 폭투) 파이프 라인 설계 및 구현
 - 입력 데이터 유형에 따른 타선 전이 상태 모델 분리 구현
 
----
+</div>
+<div>
 
 ### 인터페이스 및 결과 시각화
 - 타격 기록, 주자 능력치 입력, 라인업 입력 시스템 구현
-	- 웹 컴포넌트 이용
+    - 웹 컴포넌트 이용
 - 마르코프 연쇄 모델 출력값 시각화
-	- 개인 확장 가치
-	- 리그 확장 가치
-	- 9이닝당 기대 득점
-	- 표(RE24, 득점 확률)
+    - 개인 확장 가치
+    - 리그 확장 가치
+    - 9이닝당 기대 득점
+    - 표(RE24, 득점 확률)
 - 번역 기능 구현
-	- 웹 컴포넌트, json 이용
+    - 웹 컴포넌트, json 이용
+
+</div>
+</div>

@@ -1,5 +1,5 @@
-portrait: Happy-Planet-세로.md
-thumbnail: /img/portfolio/HappyPlanet.png
+banner: ../../img/projects/happy-planet/banner.png
+thumbnail: /img/projects/happy-planet/HappyPlanet.png
 summary: "Unity | Firebase | 시뮬레이션 게임 | 상태: 완료 | 수상: 경북 게임인 해커톤 2022 4등"
 social:
   - title: github

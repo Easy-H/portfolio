@@ -362,6 +362,19 @@ style: |
   }
   section.mobile-test { grid-template-rows: auto auto 1fr; }
   section.mobile-test > blockquote { align-self: start; margin-top: 18px; }
+  .cover-gallery { grid-area: 1 / 2 / 6 / 3; align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cover-gallery figure { min-width: 0; margin: 0; align-self: center; }
+  .cover-gallery figure:first-child { grid-row: span 2; }
+  section.cover .cover-gallery img { height: 150px; object-fit: contain; }
+  section.cover .cover-gallery figure:first-child img { height: 410px; }
+  .cover-gallery figcaption { margin-top: 5px; color: #bed5fa; font-size: 17px; }
+  section.rewind-case { justify-content: flex-start; align-content: start; padding-top: 56px; }
+  .rewind-axis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 8px 14px; background: var(--wash); color: var(--accent); font-weight: 700; }
+  .rewind-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .rewind-pair figure { margin: 8px 0 0; }
+  .rewind-pair h3 { margin: 0 0 8px; }
+  .rewind-pair img { display: block; width: 100%; height: 176px; object-fit: contain; border-radius: 8px; background: #fff; }
+  .rewind-pair figcaption { margin-top: 8px; font-size: 20px; }
 ---
 
 <!-- _class: cover -->
@@ -377,7 +390,11 @@ GitHub <https://github.com/easy-h>
 포트폴리오 <https://easy-h.github.io/portfolio>  
 이메일 <skysea001010@gmail.com>
 
-![Happy Planet 플레이 화면](./image/happy-planet/play.png) ![Bottomless 이동 화면](./image/bottomless/move.png) ![EHRenderer 라이트맵 렌더링](./image/ehrenderer/lightmap.png)
+<div class="cover-gallery">
+<figure><img src="../img/projects/happy-planet/play.png" alt="Happy Planet 플레이 화면"><figcaption>Happy Planet</figcaption></figure>
+<figure><img src="../img/projects/bottomless/move.png" alt="Bottomless 이동 화면"><figcaption>Bottomless</figcaption></figure>
+<figure><img src="../img/projects/ehrenderer/lightmap.png" alt="EHRenderer 라이트맵 렌더링"><figcaption>EHRenderer</figcaption></figure>
+</div>
 
 ---
 
@@ -438,7 +455,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 - **GitHub:** <https://github.com/Team-Prepper/Happy-Planet>
 - **플레이:** <https://easy-h.itch.io/Happy-Planet>
 
-![Happy Planet 타이틀 화면](./image/happy-planet/title.png) ![Happy Planet 플레이 화면](./image/happy-planet/play.png) ![Happy Planet 상점 화면](./image/happy-planet/store.png) ![Happy Planet 다른 행성 방문 화면](./image/happy-planet/other-planet.png)
+![Happy Planet 타이틀 화면](../img/projects/happy-planet/title.png) ![Happy Planet 플레이 화면](../img/projects/happy-planet/play.png) ![Happy Planet 상점 화면](../img/projects/happy-planet/store.png) ![Happy Planet 다른 행성 방문 화면](../img/projects/happy-planet/other-planet.png)
 
 ---
 
@@ -448,7 +465,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ## 행성 소유자에 따른 조작과 데이터 접근 제어
 
-![w:950 흐름도](./image/marp/happy-planet-access-control.svg)
+![w:950 흐름도](../img/projects/happy-planet/diagrams/happy-planet-access-control.svg)
 
 사용자는 독립된 유닛 / 자원 / 상태를 가진 행성을 여러 개 보유하고 다른 사용자의 행성을 방문할 수 있습니다. 방문 기능을 제공하면서 다른 사용자의 행성 상태를 변경하지 못하도록 조작과 데이터 접근을 함께 구분했습니다.
 
@@ -470,7 +487,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 >
 > WebGL 빌드에서 Unity Firebase SDK를 사용할 수 없어 `jslib`로 연동했습니다. 비로그인 사용자는 로컬 JSON 저장으로 오프라인 플레이를 지원했습니다.
 
-![Happy Planet 로그인 화면](./image/happy-planet/sign-in.png)
+![Happy Planet 로그인 화면](../img/projects/happy-planet/sign-in.png)
 
 ---
 
@@ -482,7 +499,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 플랫폼별 접근 흐름
 
-![w:450 플랫폼마다 다른 데이터 접근 방식](./image/marp/happy-planet-platform-data-access.svg)
+![w:450 플랫폼마다 다른 데이터 접근 방식](../img/projects/happy-planet/diagrams/happy-planet-platform-data-access.svg)
 
 ### 사용자 식별과 클라우드 저장
 
@@ -494,26 +511,27 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ---
 
-<!-- _class: diagram split paired rewind happy -->
+<!-- _class: rewind-case happy -->
 
 **Happy Planet**
 
-## 시간 역행과 재진행 처리
+## 게임 시간을 기준으로 변경을 취소하고 재실행
 
-> 매 시점의 전체 상태를 저장하는 대신, WAL의 변경 로그 복구 방식에서 착안했습니다.
-> 유닛 변경은 로그에서 되돌리고, 반복 생산분은 게임 시간으로 다시 계산합니다.
+<div class="rewind-axis"><span>← 과거로 이동 / 취소와 회수</span><span>다시 진행 → / 재실행과 생산</span></div>
 
-### 유닛 변경 이벤트의 취소 / 재실행
+<div class="rewind-pair">
+<figure>
+<h3>유닛 변경 / 이벤트 로그</h3>
+<img src="../img/projects/happy-planet/diagrams/happy-planet-event-rewind.svg" alt="유닛 변경 시각을 기준으로 이벤트를 취소하거나 재실행하는 흐름">
+<figcaption>생성 / 레벨 업 / 삭제를 기록합니다. 역행 후 새 행동을 하면 로그 커서부터 덮어써 기존 미래 이벤트를 제외합니다.</figcaption>
+</figure>
+<figure>
+<h3>반복 재화 / 시간 계산</h3>
+<img src="../img/projects/happy-planet/diagrams/happy-planet-resource-production.svg" alt="게임 시간과 생산 시점을 비교해 재화를 지급하거나 회수하는 흐름">
+<figcaption>생성 시각, 마지막 획득 시각, 생산 주기와 수명으로 유효한 생산분을 다시 계산합니다.</figcaption>
+</figure>
+</div>
 
-![w:540 유닛 변경 이벤트의 취소 / 재실행 흐름도](./image/marp/happy-planet-event-rewind.svg)
-
-유닛 생성 / 레벨 업 / 삭제 시각을 기록합니다. 게임 시간이 이벤트 시각보다 과거로 이동하면 취소하고, 다시 그 시각을 지나면 재실행합니다. 역행 후 새 행동을 하면 로그 커서부터 새 기록을 쓰고 유효 범위를 갱신합니다.
-
-### 반복 재화의 생산과 회수
-
-![w:540 반복 재화의 생산과 회수 흐름도](./image/marp/happy-planet-resource-production.svg)
-
-생성 시각, 마지막 획득 시각, 생산 주기와 수명으로 현재 게임 시간에 맞는 생산분을 계산합니다. 시간이 진행되면 생산분을 얻고, 역행하면 회수합니다.
 
 ---
 
@@ -525,9 +543,9 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 게임 시간과 생산 시점에 따른 처리
 
-- ![w:60](./image/reward-processing/reverse.svg) **역행 처리** 현재 게임 시간이 마지막 재화 획득 시각보다 과거가 되면 해당 획득을 취소합니다.
-- ![w:60](./image/reward-processing/forward.svg) **정방향 처리** 현재 게임 시간이 다음 생산 시점에 도달하면 재화를 획득하도록 했습니다.
-- ![w:60](./image/reward-processing/lifetime.svg) **수명 처리** 수명 만료 시각까지 생산하고, 이후에는 사망 상태의 생산량을 적용합니다.
+- ![w:60](../img/projects/happy-planet/reward-processing/reverse.svg) **역행 처리** 현재 게임 시간이 마지막 재화 획득 시각보다 과거가 되면 해당 획득을 취소합니다.
+- ![w:60](../img/projects/happy-planet/reward-processing/forward.svg) **정방향 처리** 현재 게임 시간이 다음 생산 시점에 도달하면 재화를 획득하도록 했습니다.
+- ![w:60](../img/projects/happy-planet/reward-processing/lifetime.svg) **수명 처리** 수명 만료 시각까지 생산하고, 이후에는 사망 상태의 생산량을 적용합니다.
 
 ### 처리 순서와 검증 결과
 
@@ -552,7 +570,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 - **GitHub:** <https://github.com/Team-Prepper/BottomLess/tree/Refactoring>
 - **플레이 영상:** <https://easy-h.github.io/portfolio/video/BottomLess.mp4>
 
-![w:530 move 스크린샷](./image/bottomless/move.png) ![w:530 car 스크린샷](./image/bottomless/car.png)
+![w:530 move 스크린샷](../img/projects/bottomless/move.png) ![w:530 car 스크린샷](../img/projects/bottomless/car.png)
 
 ---
 
@@ -564,14 +582,14 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 후속 리팩토링 전
 
-![w:540 공통 전투와 RPC 및 복제를 함께 담당한 UBaseCombatComponent](./image/marp/bottomless-combat-before.svg)
+![w:540 공통 전투와 RPC 및 복제를 함께 담당한 UBaseCombatComponent](../img/projects/bottomless/diagrams/bottomless-combat-before.svg)
 
 `UBaseCombatComponent`에 장착 / 발사 / 재장전 / 조준을 모았습니다.
 적과 플레이어는 RPC와 복제를 포함한 전투 컴포넌트를 함께 사용했습니다.
 
 ### 후속 리팩토링 후
 
-![w:540 UUnrealCombatComponent가 기본 전투 컴포넌트를 상속해 네트워크 처리를 담당하는 구조](./image/marp/bottomless-combat-after.svg)
+![w:540 UUnrealCombatComponent가 기본 전투 컴포넌트를 상속해 네트워크 처리를 담당하는 구조](../img/projects/bottomless/diagrams/bottomless-combat-after.svg)
 
 공통 전투는 `UBCombatComponent`로 옮겼습니다.
 이를 상속한 `UUnrealCombatComponent`에 서버 RPC / 멀티캐스트 / 복제를 모았습니다.
@@ -586,7 +604,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 무기의 책임 분리
 
-![w:540 AWeapon이 목표 좌표 계산과 공격 실행을 위임하는 구조](./image/marp/bottomless-weapon-targeting-attacking.svg)
+![w:540 AWeapon이 목표 좌표 계산과 공격 실행을 위임하는 구조](../img/projects/bottomless/diagrams/bottomless-weapon-targeting-attacking.svg)
 
 기존 산탄총 클래스는 산포 좌표 생성부터 트레이스와 명중 수 합산까지 맡았습니다.
 새 `AWeapon`은 `Targeting->GetTarget()`으로 좌표 배열을 받아 `Attacking->Fire()`에 전달합니다.
@@ -607,7 +625,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 아이템 정의와 효과 실행
 
-![w:540 아이템의 표시 정보와 사용 효과를 분리한 구조](./image/marp/bottomless-item-data-effect-slides.svg)
+![w:540 아이템의 표시 정보와 사용 효과를 분리한 구조](../img/projects/bottomless/diagrams/bottomless-item-data-effect-slides.svg)
 
 `FItemMeta`는 이름 / 아이콘 / 생성 클래스를 보관하고, `ItemManager`는 정보 조회와 액터 생성을 맡습니다.  
 `FItem::Use()`는 문자열에서 생성한 효과 객체를 실행합니다.
@@ -616,7 +634,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 제작 조회 방식의 변화
 
-![w:540 재료 코드 기준 조회에서 결과 아이템 기준 조회로 변경한 흐름](./image/marp/bottomless-crafting-lookup.svg)
+![w:540 재료 코드 기준 조회에서 결과 아이템 기준 조회로 변경한 흐름](../img/projects/bottomless/diagrams/bottomless-crafting-lookup.svg)
 
 초기에는 재료 두 개의 코드를 일정한 순서로 묶어 키로 사용했습니다. 변경 후에는 결과 아이템별로 필요한 재료를 조회하고, 인벤토리에서 재료별 보유 개수를 확인합니다.
 
@@ -636,7 +654,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 - **직접 설계:** Shader Reflection으로 버퍼 크기 / 슬롯 조회
 - **GitHub:** <https://github.com/easy-h/EHRenderer>
 
-![w:530 texture 스크린샷](./image/ehrenderer/texture.png) ![w:530 lightmap 스크린샷](./image/ehrenderer/lightmap.png)
+![w:530 texture 스크린샷](../img/projects/ehrenderer/texture.png) ![w:530 lightmap 스크린샷](../img/projects/ehrenderer/lightmap.png)
 
 ---
 
@@ -648,7 +666,7 @@ Happy Planet을 만들 때는 Mac이 없어 WebGL로 스마트폰 실행 환경�
 
 ### 버퍼 크기와 바인딩 슬롯 조회
 
-![w:540 Shader Reflection부터 GPU 상수 버퍼 생성 및 바인딩까지의 흐름](./image/marp/ehrenderer-shader-reflection.svg)
+![w:540 Shader Reflection부터 GPU 상수 버퍼 생성 및 바인딩까지의 흐름](../img/projects/ehrenderer/diagrams/ehrenderer-shader-reflection.svg)
 
 - 쉐이더별 수동 처리를 범용 `DX11Shader`로 옮겼습니다.
 - VS / PS 바이트코드에 `D3DReflect()`를 호출해 `bufferDesc.Size`와 `bindDesc.BindPoint`를 읽습니다.
@@ -673,7 +691,7 @@ Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터�
 
 ### 공유 쉐이더와 개별 속성
 
-![w:540 두 머티리얼이 쉐이더를 공유하고 그리기 직전에 각자의 CPU 데이터를 업로드하는 흐름](./image/marp/ehrenderer-material-data.svg)
+![w:540 두 머티리얼이 쉐이더를 공유하고 그리기 직전에 각자의 CPU 데이터를 업로드하는 흐름](../img/projects/ehrenderer/diagrams/ehrenderer-material-data.svg)
 
 `Material::Initialize()`에서 JSON의 쉐이더 이름으로 공유 객체를 조회합니다. CPU 속성은 머티리얼별 `_slotInfor`에 보관합니다.
 
@@ -692,14 +710,14 @@ Reflection으로 버퍼 전체 크기와 슬롯을 얻습니다. CPU 데이터�
 
 ### JSON 속성으로 CPU 버퍼 구성
 
-![w:540 JSON 속성으로 CPU 버퍼 구성 흐름도](./image/marp/ehrenderer-json-buffer.svg)
+![w:540 JSON 속성으로 CPU 버퍼 구성 흐름도](../img/projects/ehrenderer/diagrams/ehrenderer-json-buffer.svg)
 
 머티리얼 JSON의 타입과 값을 CPU 데이터로 변환하고, 렌더 시 상수 버퍼로 전달하도록 구성했습니다.
 속성이 지정된 CPU 버퍼는 값 초기화한 뒤 데이터를 복사해, 기록하지 않은 영역이 0으로 유지되도록 했습니다.
 
 ### 생략한 상수 버퍼의 초기화
 
-![w:540 생략한 상수 버퍼의 초기화 흐름도](./image/marp/ehrenderer-buffer-reset.svg)
+![w:540 생략한 상수 버퍼의 초기화 흐름도](../img/projects/ehrenderer/diagrams/ehrenderer-buffer-reset.svg)
 
 생략한 일반 속성 버퍼는 `Material::Render()`에서 `ResetSlot()`을 호출해 0으로 초기화합니다. 전략이 담당하는 슬롯과 행렬 버퍼 슬롯은 이 초기화 대상에서 제외됩니다.
 

@@ -1,57 +1,62 @@
 ---
 title: Student Survivor
+header: Student Survivor
 date: 2023-12-14
 tags: [참여 프로젝트, 게임]
 marp: true
-theme: portfolio
+theme: overview
+size: 16:9
+paginate: true
 ---
 
-<!-- _class: play -->
+<!-- _class: project intro tall lead -->
+<!-- _paginate: false -->
 
-<div class="demo-fit" style="width: 448px"><iframe src="https://itch.io/embed-upload/9246182" title="Student Survivor 데모" loading="lazy" class="fixed" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-<div class="play-text">
+<div class="cols">
+<div>
 
-## Student Survivor
-
-대학 생활에서 살아남는 뱀서라이크 게임
-
-- **담당:** 퀘스트 시스템 기획 / 퀘스트 시스템 및 보상 시스템 프로그래밍 / UI 시스템 프로그래밍
-- **기술:** Unity
-- **플랫폼:** WebGL
-- **기간**
-    - 게임 플레이 : 2023-11-15 ~ 2023-11-22
-    - 기타 리팩토링 및 유지보수: 2024-03-26 ~ 진행중
+<div class="demo-fit fixed"><iframe data-poster="../../img/projects/student-survivor/banner.png" src="https://itch.io/embed-upload/9246182" title="Student Survivor 데모" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
 
 </div>
+<div>
 
----
-
-### 게임 소개
+# Student Survivor
 
 컴퓨터공학과 학생이 대학 생활에서 살아남기 위해 과제, 시험, 출석과 싸우는 뱀서라이크 게임입니다.
 
 수강 과목을 선택하고 해당 과목의 이수 조건(퀘스트)을 만족하여 능력치를 얻습니다.
 퀘스트 시스템을 통해 현재 퀘스트가 달성된 경우에만 페이즈 오버가 발생하도록 하여, 각 페이즈마다 명확한 목표를 할당할 수 있게 했습니다.
 
+- **담당:** 퀘스트 시스템 기획 / 퀘스트 시스템 및 보상 시스템 프로그래밍 / UI 시스템 프로그래밍
+- **기술 / 플랫폼:** Unity / WebGL
+- **기간**
+  - 게임 플레이: 2023-11-15 ~ 2023-11-22
+  - 기타 리팩토링 및 유지보수: 2024-03-26 ~ 진행중
+
+</div>
+</div>
+
 ---
 
-## 퀘스트 시스템 기능 구현
+## 퀘스트 조건 확인 → 보상 지급
+
 - 싱글톤 패턴으로 구현된 `QuestManager`에서 각 퀘스트 조건 달성 여부를 확인 및 퀘스트 보상 수여
 - 퀘스트 조건, 퀘스트 보상을 인터페이스로 추상화 및 구현
-	- 퀘스트 조건 구현 예
-		- 특정 적을 x마리 이상 처치
-		- 체력을 x% 이하로 남기고 생존
-		- x미터 이상으로 이동
-	- 퀘스트 보상 예
-		- 새로운 무기 획득
-		- 이동속도 상승
-	- 시스템의 확장성, 유지보수성 확보
+    - 퀘스트 조건 구현 예
+        - 특정 적을 x마리 이상 처치
+        - 체력을 x% 이하로 남기고 생존
+        - x미터 이상으로 이동
+    - 퀘스트 보상 예
+        - 새로운 무기 획득
+        - 이동속도 상승
+    - 시스템의 확장성, 유지보수성 확보
 - 퀘스트 정보를 `ScriptableObject`를 이용하여 저장
-	- 데이터 수정, 생성의 용의성 확보
+    - 데이터 수정, 생성의 용의성 확보
 
 ---
 
 ## UI 시스템 구현
+
 - 싱글톤 패턴을 이용한 UI 시스템 구현
-	- UI에 대해 일관된 접근 포인트 제공
-	- 코드상에서 UI를 직접 호출할 수 있도록 하여 종속성은 생기지만 코드 유지보수성을 향상
+    - UI에 대해 일관된 접근 포인트 제공
+    - 코드상에서 UI를 직접 호출할 수 있도록 하여 종속성은 생기지만 코드 유지보수성을 향상

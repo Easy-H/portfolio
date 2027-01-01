@@ -1,5 +1,5 @@
-portrait: Cross-Number-세로.md
-thumbnail: /img/portfolio/CrossNumber.png
+banner: ../../img/projects/cross-number/banner.png
+thumbnail: /img/projects/cross-number/CrossNumber.png
 summary: "Unity | Firebase | 퍼즐 | 상태: 완료"
 social:
   - title: github

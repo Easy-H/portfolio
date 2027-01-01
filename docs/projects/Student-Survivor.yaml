@@ -1,5 +1,5 @@
-portrait: Student-Survivor-세로.md
-thumbnail: /img/portfolio/StudentSurvivor.jpg
+banner: ../../img/projects/student-survivor/banner.png
+thumbnail: /img/projects/student-survivor/StudentSurvivor.jpg
 social:
   - title: github
     url: https://github.com/asdf-1256/Student_Survivor

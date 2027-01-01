@@ -1,15 +1,32 @@
 ---
 title: EHTool
+header: EHTool
 date: 2025-02-09
 tags: [개인 프로젝트, 도구]
 marp: true
-theme: portfolio
+theme: overview
+size: 16:9
+paginate: true
 ---
 
-## EHTool
+<!-- _class: project intro lead -->
+<!-- _paginate: false -->
+
+<div class="cols">
+<div>
+
+![EHTool](../../img/projects/ehtool/EHTool.png)
+
+</div>
+<div>
+
+# EHTool
 
 EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화하여 생산성을 높이기 위한 보조 도구입니다.
 언어 변경, UI 제어, 리소스 관리, 데이터 파싱 등 다양한 기능을 통합적으로 제공합니다.
+
+</div>
+</div>
 
 ---
 
@@ -30,6 +47,7 @@ EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화�
 ---
 
 ## EHTool.LangKit: 다국어 지원 모듈
+
 - 언어 설정에 따른 UI 텍스트 자동 변경 기능 구현
 - 게임에서 사용되는 언어를 key, value로 이루어지게 구성하고, Dictionary 형태로 저장된 각 언어별 사전을 불러와 게임에 번역 기능 제공
     - 언어별 사전은 Json, XML 형태로 저장하며, IDictionaryConnector를 이용하여 저장된 방식에 따라 다르게 접근 가능
@@ -40,33 +58,39 @@ EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화�
 
 ---
 
-## 언어 데이터 예시
+## LangKit / 같은 UI 문구를 JSON과 XML로 정의
 
-- JSON 언어 데이터 예시
+<div class="cols">
+<div>
 
-    ```json
-    {
-        "btn_Close": "닫기",
-        "btn_Open": "열기",
-        "lbl_Score": "점수",
-        "msg_Exit": "정말 종료하시겠습니까?"
-    }
-    ```
+### JSON / 닫기 버튼과 점수 라벨
 
-- XML 언어 데이터 예시
+```json
+{
+    "btn_Close": "닫기",
+    "lbl_Score": "점수"
+}
+```
 
-    ```xml
-    <List>
-      <Element key="btn_Close" value="닫기" />
-      <Element key="btn_Open"  value="열기" />
-      <Element key="lbl_Score" value="점수" />
-      <Element key="msg_Exit"  value="정말 종료하시겠습니까?" />
-    </List>
-    ```
+</div>
+<div>
+
+### XML / 닫기 버튼과 점수 라벨
+
+```xml
+<List>
+  <Element key="btn_Close" value="닫기" />
+  <Element key="lbl_Score" value="점수" />
+</List>
+```
+
+</div>
+</div>
 
 ---
 
 ## EHTool.UIKit: UI 관리 모듈
+
 - 싱글톤 패턴의 UIManager가 GUIWindow를 상속하는 프리팹의 생성, 우선순위에 따른 가시화 관리
 - 주요 UI 타입:
     - GUIFullScreen: 전체 화면 UI
@@ -80,7 +104,8 @@ EHTool은 게임 개발에서 반복적으로 사용되는 기능을 모듈화�
 
 ---
 
-### 정리
+## 정리
+
 - 게임 프로젝트 내 반복되는 구조를 재사용 가능한 모듈로 구성
 - 다양한 프로젝트에서 범용적으로 활용 가능한 유틸리티 중심
 - Json/XML 데이터 구조, UI 동적 로딩, 언어 시스템 등 핵심 기능 포함

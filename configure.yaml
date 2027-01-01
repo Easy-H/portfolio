@@ -7,4 +7,4 @@ email: skysea001010@gmail.com
 icon: img/myicon.png
 color: { accent-color: "#6799fa" }
 css: style.css
-marp_themes: themes/portfolio.css
+marp_themes: [themes/portfolio.css, themes/portfolio-overview.css]
