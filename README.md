@@ -55,4 +55,4 @@ npx github:chess-freak/underpromotion preview
 - 특정 장을 빼려면 그 장의 `_class`에 이름을 더하고 `exclude: [이름]`에 적습니다.
 - 인쇄에는 `iframe`이 나오지 않으므로 `data-poster`에 대신 보일 그림을 적습니다. 적지 않으면 제목과 주소가 나옵니다.
 
-`list: collection`은 빌더의 아직 출시되지 않은 main 기능입니다. 출시되면 `.github/workflows/site.yml`을 출시 버전의 SHA로 바꿉니다.
+`list: collection`은 빌더 v1.3.0부터 있는 기능입니다. 빌더 버전은 `.github/workflows/site.yml`의 SHA로 고정합니다.
