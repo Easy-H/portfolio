@@ -218,11 +218,8 @@
 .full-toc ~ .full-entry:first-of-type > .deck-cover { display: none; }
 @media print { body:has(.full-slides) .blog-index { display: none; } }
 
-/* docs/submit의 장을 문서로 펼칠 때: Marp의 w:20 아이콘 크기와 표지 그림 */
+/* docs/submit의 장을 문서로 펼칠 때: Marp의 w:20 아이콘 크기 */
 .deck-reading img[alt^="w:20"] { width: 20px; display: inline; margin: 0 4px 0 0; vertical-align: -0.15em; }
-.deck-reading .cover-gallery { display: flex; align-items: flex-end; gap: 12px; margin: 16px 0; }
-.deck-reading .cover-gallery figure { flex: 1; min-width: 0; margin: 0; text-align: center; }
-.deck-reading .cover-gallery img { width: 100%; height: 180px; object-fit: contain; }
 /* 마지막 글(docs/submit/others.md)은 장에 제목이 있어 배너를 뺀다 */
 .full-toc ~ .full-entry:last-of-type > .deck-cover { display: none; }
 
@@ -265,8 +262,66 @@
   section:not(.full-slides) .full-entry:not(:first-of-type):not(:last-of-type) > .deck-cover h1::before { content: counter(project) ". "; }
   section:not(.full-slides) .full-entry:not(:first-of-type):not(:last-of-type) .deck-reading h2 { counter-increment: part; }
   section:not(.full-slides) .full-entry:not(:first-of-type):not(:last-of-type) .deck-reading h2::before { content: counter(project) "-" counter(part) ". "; }
-  /* 표지의 그림은 문서형에 없다. 목차는 두 칸으로 줄여 첫 쪽에 담는다 */
-  section:not(.full-slides) .full-entry:first-of-type .cover-gallery { display: none; }
-  section:not(.full-slides) .full-entry:first-of-type .deck-reading ol { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+  /* 목차는 줄 간격을 좁혀 첫 쪽에 담는다 */
   section:not(.full-slides) .full-entry:first-of-type .deck-reading ol li p { margin: 0; }
+  section:not(.full-slides) .full-entry:first-of-type .deck-reading ol { padding-left: 1.4em; list-style: decimal; }
+  section:not(.full-slides) .full-entry:first-of-type .deck-reading ol li { margin-bottom: 7px; list-style: decimal; }
+}
+
+/* 모아보기 문서에서는 페이지 제목에 이름이 있어 표지의 이름 줄을 뺀다. 슬라이드에는 남는다 */
+.full-toc ~ .full-entry:first-of-type .deck-reading > h1 + p { display: none; }
+
+/* 모아보기 표지 문서: 주요 기술은 가로 세 칸으로, PDF의 목차는 한 쪽을 따로 쓴다 */
+.full-toc ~ .full-entry:first-of-type .deck-reading h3 + ul { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-left: 0; list-style: none; }
+.full-toc ~ .full-entry:first-of-type .deck-reading h3 + ul > li { flex: 1 1 160px; margin: 0; padding-top: 6px; border-top: 1px solid var(--border-color); }
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .full-entry:first-of-type .deck-reading h2:last-of-type { break-before: page; margin-top: 0; padding-bottom: 8px; border-bottom: 2px solid #142845; font-size: 22px; }
+  section:not(.full-slides) .full-entry:first-of-type .deck-reading ol { margin-top: 18px; font-size: 16px; line-height: 1.7; }
+  section:not(.full-slides) .full-entry:first-of-type .deck-reading ol li { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #d5dfef; }
+}
+.full-toc ~ .full-entry.full-entry:first-of-type .deck-reading h3 + ul > li { list-style: none; white-space: nowrap; flex-basis: auto; }
+.full-toc ~ .full-entry.full-entry:first-of-type .deck-reading h3 + ul > li::marker, .full-toc ~ .full-entry.full-entry:first-of-type .deck-reading h3 + ul > li::before { content: none; }
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .full-entry.full-entry:first-of-type .deck-reading h2:last-of-type { border-top: 0; padding-top: 0; }
+}
+.full-toc ~ .full-entry.full-entry:first-of-type .deck-reading h3 + ul > li { margin-left: 0; padding-left: 0; }
+/* 세로 화면 데모(Happy Planet)의 첫 장은 설명 옆에 스크린샷을 세운다 */
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .deck-reading .cols.cols.cols.cols:has(> div:first-child .demo-fit) { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 22px; align-items: start; }
+  section:not(.full-slides) .deck-reading .cols.cols.cols.cols:has(> div:first-child .demo-fit) > div:first-child { order: 2; display: block; }
+  section:not(.full-slides) .deck-reading .cols.cols.cols.cols:has(> div:first-child .demo-fit) > div:first-child img { display: block; width: 100%; max-width: 100%; height: auto; max-height: 380px; margin: 0; }
+}
+/* 문서 PDF에서 시간 역행(1-4)부터는 새 쪽에서 시작한다. 장 제목을 바꾸면 여기도 고친다 */
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .deck-reading h2[id$="변경을-취소하고-재실행"] { break-before: page; margin-top: 0; border-top: 0; padding-top: 0; }
+}
+/* 플랫폼별 접근 흐름(1-3)의 그래프와 표를 문서에서도 두 단으로 놓는다 */
+.deck-reading .platform-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; break-inside: avoid; }
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .deck-reading .platform-cols { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 16px; }
+  section:not(.full-slides) .deck-reading .platform-cols p > img:only-child { max-width: 100%; max-height: 220px; }
+}
+/* Bottomless의 첫 장 사진 세 장을 문서 PDF에서 한 줄에 놓고, 전투 구조(2-1) 도식을 줄여 한 쪽에 담는다 */
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .deck-reading .cols.cols.cols.cols:has(> div:first-child video) > div:first-child { flex-wrap: nowrap; }
+  section:not(.full-slides) .deck-reading .cols.cols.cols.cols:has(> div:first-child video) > div:first-child :is(img, video) { max-width: 32%; height: 130px; max-height: 130px; }
+  section:not(.full-slides) .deck-reading h2[id$="네트워크-동기화-분리"] ~ h3 + p > img[src*="combat"] { max-height: 105px; }
+}
+/* 2-2와 2-3은 한 쪽에 함께 담는다 */
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .deck-reading p > img[src*="weapon-targeting"] { max-height: 165px; }
+  section:not(.full-slides) .deck-reading p > img[src*="item-data"] { max-height: 135px; }
+  section:not(.full-slides) .deck-reading p > img[src*="crafting-lookup"] { max-height: 125px; }
+}
+/* 모아보기 문서에서 한 문단을 차지하는 그림은 가운데에 놓는다. 작은 아이콘(w:1x, w:2x)은 뺀다 */
+.full-entry .deck-reading p > img:only-child:not([alt^="w:1"]):not([alt^="w:2"]) { display: block; margin-inline: auto; }
+@media print and (orientation: portrait) {
+  section:not(.full-slides) .deck-reading h2[id$="네트워크-동기화-분리"] ~ h3 + p > img[src*="combat-after"] { max-width: 78%; max-height: 150px; }
+}
+/* 모아보기 문서의 기타 프로젝트(마지막 글)는 두 단으로 놓는다. 좁은 화면에서는 한 단이다 */
+@media print, screen and (min-width: 700px) {
+  .full-toc ~ .full-entry:last-of-type .deck-reading { columns: 2; column-gap: 32px; }
+  .full-toc ~ .full-entry:last-of-type .deck-reading h2 { column-span: all; }
+  .full-toc ~ .full-entry:last-of-type .deck-reading h3 { break-after: avoid; margin-top: 0; }
+  .full-toc ~ .full-entry:last-of-type .deck-reading ul { break-before: avoid; break-inside: avoid; margin-bottom: 18px; }
 }

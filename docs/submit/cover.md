@@ -1,5 +1,5 @@
 ---
-title: 게임 클라이언트 포트폴리오
+title: 게임 클라이언트 개발자 이지헌
 marp: true
 theme: overview
 size: 16:9
@@ -20,11 +20,7 @@ GitHub <https://github.com/easy-h>
 포트폴리오 <https://easy-h.github.io/portfolio>  
 이메일 <skysea001010@gmail.com>
 
-<div class="cover-gallery">
-<figure><img src="../../img/projects/happy-planet/play.png" alt="Happy Planet 플레이 화면"><figcaption>Happy Planet</figcaption></figure>
-<figure><img src="../../img/projects/bottomless/move.png" alt="Bottomless 이동 화면"><figcaption>Bottomless</figcaption></figure>
-<figure><img src="../../img/projects/ehrenderer/lightmap.png" alt="EHRenderer 라이트맵 렌더링"><figcaption>EHRenderer</figcaption></figure>
-</div>
+![bg right:52% contain](../../img/cover.png)
 
 ---
 

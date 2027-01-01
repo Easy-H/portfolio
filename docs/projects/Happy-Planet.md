@@ -81,9 +81,15 @@ WebGL 빌드에서 Unity Firebase SDK를 사용할 수 없어 `jslib`로 연동�
 
 ## 플랫폼별 로그인과 데이터 접근 통합
 
+<div class="platform-cols">
+<div>
+
 ### 플랫폼별 접근 흐름
 
 ![w:450 플랫폼마다 다른 데이터 접근 방식](../../img/projects/happy-planet/diagrams/happy-planet-platform-data-access.svg)
+
+</div>
+<div>
 
 ### 사용자 식별과 클라우드 저장
 
@@ -92,6 +98,13 @@ WebGL 빌드에서 Unity Firebase SDK를 사용할 수 없어 `jslib`로 연동�
 | 사용자 식별       | Firebase Authentication UID |
 | Firestore         | 유닛 변경 이벤트 로그 저장  |
 | Realtime Database | 게임 시간과 재화 상태 저장  |
+
+</div>
+</div>
+
+<!--
+로그인과 데이터 접근은 `IAuth`, `IDatabaseConnector`로 추상화해 플랫폼별 구현을 분리했습니다. 로그인 여부와 실행 플랫폼에 따른 차이를 게임 로직에서 분리하기 위한 구성입니다.
+-->
 
 ---
 

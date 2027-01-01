@@ -47,7 +47,7 @@ npx github:chess-freak/underpromotion preview
 
 ## 모아보기와 PDF
 
-`/projects/all/`은 대표 프로젝트를 이어 읽는 제출용 페이지입니다. 메뉴에는 없고 주소로만 엽니다. 오른쪽 아래의 PDF 버튼은 지금 보는 모양(문서 A4 세로 / 슬라이드)을 내려받으며, PDF는 배포할 때 만듭니다.
+`/overview/`은 대표 프로젝트를 이어 읽는 제출용 페이지입니다. 메뉴에는 없고 주소로만 엽니다. 오른쪽 아래의 PDF 버튼은 지금 보는 모양(문서 A4 세로 / 슬라이드)을 내려받으며, PDF는 배포할 때 만듭니다.
 
 표지처럼 글에 없는 장은 `docs/submit/`에 Marp 문서로 두고 `page.yaml`의 `sources`에 순서대로 적습니다. 웹에서만 보여줄 장은 `_class`에 `web-only`를 붙이면 모아보기에서 빠집니다. 프로젝트 수치나 기술이 바뀌면 `docs/submit/`의 요약도 함께 고칩니다.
 

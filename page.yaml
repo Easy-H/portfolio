@@ -52,11 +52,12 @@ pages:
         type: text
   # 대표작을 이어 읽고 PDF로 내려받는 제출용 페이지. 메뉴에는 없다.
   # 표지 / 자기소개 / 목차와 기타 프로젝트는 docs/submit/에 있고, web-only 장은 뺀다.
-  - link: /projects/all/
-    title: 게임 클라이언트 포트폴리오
+  - link: /overview/
+    title: 게임 클라이언트 개발자 이지헌
     nav: false
     sections:
       - sources: [docs/submit/cover.md, docs/projects/Happy-Planet.md, docs/projects/Bottomless.md, docs/projects/EHRenderer.md, docs/submit/others.md]
         type: portfolio
         list: collection
         exclude: [web-only]
+        notes: true
